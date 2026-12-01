@@ -3,7 +3,7 @@
 **Тренажёр:** https://amirmurat.github.io/real-economic-m1-preperation/mc2-se/
 **Все 60 вопросов теории:** https://amirmurat.github.io/real-economic-m1-preperation/mc2-se/theory.html
 
-Собран 01.12.2026 из публичного кода https://github.com/ogaydv-prog/Economics-se/tree/main/MC2 (коммит 8e90323, 23:37).
+Собран 01.12.2026 из публичного кода https://github.com/ogaydv-prog/Economics-se/tree/main/MC2 (коммит 7009336, 02.12 00:11).
 Банк теории — 60 вопросов; на настоящем РК 6 вопросов выдаёт сервер после пароля, поэтому учите весь банк.
 Задания 2–5 совпадают с версией другой группы. Варианты 1–9 без имён; без пароля, без контроля вкладок, без отправки куда-либо.
 

@@ -4424,12 +4424,16 @@ function decryptAndScoreTokenMC2() {
     <script>
     function showPracticeReviewMC2(){
         const r = evaluateAllTasksMC2(currentStudentIdx);
-        // подсветка теории
-        document.querySelectorAll('#task1-container input[type="radio"]').forEach(inp=>{
-            const lab=inp.closest('label'); if(!lab) return;
-            lab.classList.remove('border-emerald-500','border-rose-500');
-            if(inp.value===inp.dataset.ans) lab.classList.add('border-emerald-500');
-            else if(inp.checked) lab.classList.add('border-rose-500');
+        // подсветка теории: правильные буквы берём из того же источника, что и грейдер
+        const qs = (typeof getStudentQuestionsMC2==='function') ? getStudentQuestionsMC2(currentStudentIdx) : [];
+        qs.forEach((qo,i)=>{
+            const name='p1-q'+(i+1);
+            document.querySelectorAll('#task1-container input[name="'+name+'"]').forEach(inp=>{
+                const lab=inp.closest('label'); if(!lab) return;
+                lab.classList.remove('border-emerald-500','border-rose-500','bg-emerald-950/40','bg-rose-950/40');
+                if(inp.value===qo.ans){ lab.classList.add('border-emerald-500','bg-emerald-950/40'); }
+                else if(inp.checked){ lab.classList.add('border-rose-500','bg-rose-950/40'); }
+            });
         });
         const ok=b=>b?'✅':'❌';
         const d=r.details;

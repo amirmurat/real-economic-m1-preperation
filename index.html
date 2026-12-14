@@ -233,6 +233,16 @@ h1{font-size:clamp(34px,8vw,44px);line-height:1}
 .review-entry>summary::-webkit-details-marker{display:none}.review-entry>summary::after{content:"›";margin-left:auto;font-size:22px;color:var(--mute);line-height:1.2}
 .review-entry[open]>summary::after{content:"⌄"}.review-index{color:var(--mute);flex-shrink:0}.review-mark{display:block;font-size:11px;line-height:1.5;margin-top:4px}.review-mark.yes{color:var(--ok)}.review-mark.no{color:var(--bad)}
 .review-body{padding-bottom:12px}.review-body .learn{margin-top:0}
+
+/* Full inline tutoring explanation, readable without opening extra panels. */
+.full-explanation{padding:16px 1px 12px;max-width:72ch;margin:0 auto}
+.full-explanation h3,.explanation-options h3{margin:0 0 13px;font-size:18px;letter-spacing:-.02em;font-weight:780;line-height:1.3;color:var(--ink)}
+.full-explanation p{font-size:15.5px;line-height:1.75;margin:0 0 13px;overflow-wrap:break-word}
+.full-explanation .explanation-intro{padding:12px 13px;border-radius:12px;background:var(--sunk);border-left:3px solid var(--acc);margin-bottom:15px}
+.full-explanation .explanation-intro p{margin:0;font-weight:500}
+.explanation-options{padding-top:13px}.explanation-options h3{font-size:16px}
+.explanation-options .learn-opt p{line-height:1.55}
+@media(max-width:480px){.full-explanation p{font-size:15px;line-height:1.7}.full-explanation h3{font-size:17px}.full-explanation .explanation-intro{padding:11px 12px}}
 </style>
 </head>
 <body>
@@ -477,6 +487,12 @@ function sourceBadge(q){
  if(q.id.startsWith("ru"))return '<span class="learn-source uncertain nw">Supplied exam · key not graded</span>';
  return '<span class="learn-source uncertain nw">RK1 · reconstructed options</span>'
 }
+function explanationText(t){
+ const a=String(t||"").split(/(?<=[.!?])\s+(?=[А-ЯЁA-Z«])/u);
+ const out=[];let p="";
+ for(const raw of a){const sent=raw.trim();if(!sent)continue;p+=(p?" ":"")+sent;if(p.length>=290){out.push(p);p=""}}
+ if(p)out.push(p);return out.map(p=>"<p>"+esc(p)+"</p>").join("")
+}
 function lessonView(q,pick,good,order){
  const lesson=q.lesson,chosen=Number.isInteger(pick)&&pick>=0&&pick<q.o.length,wrong=chosen&&!okAns(q,pick);
  if(!lesson)return '<div class="why">'+esc(q.ee)+'</div>'+readLink(q);
@@ -486,9 +502,9 @@ function lessonView(q,pick,good,order){
  <div class="learn-answer"><span class="learn-label nw">Answer in this test</span><b>${correct}</b></div>
  <div class="learn-rule"><span class="learn-label nw">Remember this · запомни</span><p>${esc(lesson.en)}</p></div>
  ${["t36","t41","t47","t56","ru6","ru11","ru17","rk8","rk3","rk13","t16","t17","t23","t44","t60","ru9","ru15","ru22","ru23","ru25"].includes(q.id)?'<div class="learn-alert nw">Важно: учитывай формулировку и источник ключа. Теория и конкретный вариант теста могут отличаться.</div>':""}
- <div class="learn-why nw" lang="ru"><span class="learn-label">Разбор и логика</span><p>${esc(lesson.ru)}</p></div>
+ <div class="learn-why full-explanation nw" lang="ru"><h3>Подробное объяснение</h3><div class="explanation-intro"><p>${esc(lesson.ru)}</p></div>${explanationText(lesson.deep)}</div>
  ${wrong?`<div class="learn-picked nw" lang="ru"><span class="learn-label">Почему твой вариант не подходит</span><p>${esc(lesson.why[pick])}</p></div>`:""}
- <details class="learn-details"><summary class="nw">Разобрать все варианты (${q.o.length})</summary><ul>${items}</ul></details>
+ <div class="learn-details explanation-options"><h3 class="nw">Разбор всех вариантов</h3><ul>${items}</ul></div>
  <details class="learn-details"><summary class="nw">Связанная теория и источник</summary><div class="learn-topic"><p class="small mute"> ${esc(partOf(q.ln.join("/")).l.title)} · ${esc(partOf(q.ln.join("/")).p.h)}</p><div class="notes">${partOf(q.ln.join("/")).p.b}</div>${readLink(q)}</div></details>
  </section>`;
 }
@@ -585,7 +601,7 @@ document.addEventListener("click",e=>{if(lpFired){e.preventDefault();e.stopImmed
 
 let FC=0,FShown=false,FCDeck=CARDS,FCSeen=ls.get("mg6-cards",{}),FQuery="",FCFromCoach=false;
 function cards(){const list=CARDS.filter(q=>!FQuery||(q.q+" "+q.en+" "+q.ea+" "+q.group).toLowerCase().includes(FQuery.toLowerCase()));$("view").innerHTML=`<h1>Study cards</h1><p class="mute">34 items without a reliable multiple-choice key. ${Object.keys(FCSeen).length} reviewed.</p><input id="fsearch" class="nw" type="search" placeholder="Search cards" value="${esc(FQuery)}" style="width:100%;font:inherit;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink)"><div class="actions"><button class="btn" data-act="fcstart">Review ${list.length} cards</button></div><details class="topics"><summary>All matching cards</summary><div class="list">${list.map(q=>`<button class="item" data-fcard="${q.id}"><span class="num">${FCSeen[q.id]?"✓":"?"}</span><span class="tx"><b>${esc(q.en)}</b><span>${esc(q.group)}</span></span><span class="go">›</span></button>`).join("")}</div></details>`;const input=$("fsearch");input.oninput=()=>{FQuery=input.value;cards();const el=$("fsearch");el.focus();el.setSelectionRange?.(FQuery.length,FQuery.length)}}
-function cardRead(){const q=FCDeck[FC];if(!q){show("cards");return}$("view").innerHTML=`<p class="eyebrow">${esc(q.group)} · Study card</p><div class="meta"><span>${FC+1} of ${FCDeck.length}</span></div><div class="prog"><i style="width:${(FC+1)/FCDeck.length*100}%"></i></div><p class="q">${esc(q.en)}</p>${q.en!==q.q?`<p class="ru nw">${esc(q.q)}</p>`:""}${FShown?`<div class="why"><strong>Study answer · not graded</strong>${esc(q.ea)}<p class="mute small">${esc(q.note)}</p></div><div class="learn-why nw" lang="ru"><span class="learn-label">Разбор и логика</span><p>${esc(q.lesson?.ru||"")}</p></div><details class="learn-details"><summary class="nw">Связанная теория и источник</summary><div class="notes">${partOf(q.ln.join("/")).p.b}</div></details><div class="actions"><button class="btn" data-act="fcnext">${FC+1<FCDeck.length?"Next card →":"Finish"}</button></div>`:`<div class="actions"><button class="btn" data-act="fcreveal">Reveal answer</button></div>`}`;}
+function cardRead(){const q=FCDeck[FC];if(!q){show("cards");return}$("view").innerHTML=`<p class="eyebrow">${esc(q.group)} · Study card</p><div class="meta"><span>${FC+1} of ${FCDeck.length}</span></div><div class="prog"><i style="width:${(FC+1)/FCDeck.length*100}%"></i></div><p class="q">${esc(q.en)}</p>${q.en!==q.q?`<p class="ru nw">${esc(q.q)}</p>`:""}${FShown?`<div class="why"><strong>Study answer · not graded</strong>${esc(q.ea)}<p class="mute small">${esc(q.note)}</p></div><div class="learn-why full-explanation nw" lang="ru"><h3>Подробное объяснение</h3><div class="explanation-intro"><p>${esc(q.lesson?.ru||"")}</p></div>${explanationText(q.lesson?.deep)}</div><details class="learn-details"><summary class="nw">Связанная теория и источник</summary><div class="notes">${partOf(q.ln.join("/")).p.b}</div></details><div class="actions"><button class="btn" data-act="fcnext">${FC+1<FCDeck.length?"Next card →":"Finish"}</button></div>`:`<div class="actions"><button class="btn" data-act="fcreveal">Reveal answer</button></div>`}`;}
 
 /* events */
 document.addEventListener("click",e=>{

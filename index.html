@@ -201,6 +201,8 @@ h1{font-size:clamp(34px,8vw,44px);line-height:1}
 
 /* Source-reviewed study notes: one concept per block, source tucked beneath. */
 .notes ul,.notes ol{margin:8px 0 12px}.notes li{line-height:1.55}.notes li .lt{font-weight:750}.notes p.mute.small{font-size:12px;line-height:1.45;opacity:.87;padding:8px 0;border-top:1px solid var(--line)}.notes li.trap{line-height:1.5}.notes .nw{overflow-wrap:anywhere}.rubox .notes{font-size:15px}
+
+#tip .tip-words{font-size:12px;line-height:1.4;margin-top:7px;padding-top:6px;border-top:1px solid currentColor;opacity:.9;max-height:115px;overflow:auto}#tip{max-width:min(320px,calc(100vw - 16px))}
 </style>
 </head>
 <body>
@@ -419,7 +421,7 @@ function read(){
  const l=K.find(x=>x.id===RL),k=RK,p=l.parts[k],last=k===l.parts.length-1,n=lecQs(l.id).length,li=K.indexOf(l),nl=K[li+1],key=l.id+"/"+k,tq=chkIds(key).length,isRead=!!TRD[key]||(RD[l.id]||0)>k,focus=FOCUS===key||weakTopics().some(w=>w.key===key),ru=KRU[li]&&KRU[li][k];
  const after=!last?"next topic":n?"lecture quiz":nl?"next lecture":"plan";
  const primary=focus&&tq?`<button class="btn" data-chk="${key}">Done reading · test me (${tq} question${tq===1?"":"s"})</button>`:focus?`<button class="btn" data-rdone="${key}">Done reading</button>`:`<button class="btn" data-rdone="${key}">✓ I've read it · ${after} →</button>`;
- $("view").innerHTML=`${HINT?`<div class="tipbox nw"><span><i>Tap</i> or hover over a highlighted word to see it in Russian. Underlined terms translate as a whole phrase.</span><button data-act="hint" aria-label="Hide">✕</button></div>`:""}
+ $("view").innerHTML=`${HINT?`<div class="tipbox nw"><span><i>Tap</i> or hover over an English word to see it in Russian. Underlined terms translate as a whole phrase.</span><button data-act="hint" aria-label="Hide">✕</button></div>`:""}
  <p class="eyebrow">${esc(l.id==="TR"?"Common traps":l.title+" · "+l.name)}</p>
  <div class="meta" style="margin-top:2px"><span>Topic ${k+1} of ${l.parts.length}${isRead?` · <span class="done-tag nw">✓ read</span>`:""}</span></div>
  <div class="prog"><i style="width:${(k+1)/l.parts.length*100}%"></i></div>
@@ -452,7 +454,7 @@ function runner(){
  v.innerHTML=`<p class="eyebrow">${esc(R.title)}</p><div class="meta" style="margin-top:2px"><span>Question ${R.i+1} of ${R.deck.length}</span><span>${esc(src(q.s))}</span></div><div class="prog"><i style="width:${R.i/R.deck.length*100}%"></i></div>
  ${ruTog()}<p class="q">${esc(q.q)}</p>${RU?`<p class="ru nw">${esc(q.rq)}</p>`:""}<div class="opts">${P(id).map((m,n)=>`<button class="opt ${a!==undefined?"fin":""} ${a!==undefined&&isRight(q,m)?"right":""} ${a!==undefined&&m===pk&&!isRight(q,m)?"pick":""} ${a===undefined&&R.sel===m?"sel":""}" data-o="${n}" ${a!==undefined?'aria-disabled="true"':""}><b class="nw">${LET[n]}</b><span>${esc(q.o[m])}${RU?`<small class="ru nw">${esc(q.ro[m]||"")}</small>`:""}</span></button>`).join("")}</div>
  ${a!==undefined?`<div class="why ${a?"":"bad"}"><strong>${a?"Correct":"Not quite. The answer is "+(q.acc?q.acc.map(x=>L(id,x)).join(" or "):L(id,q.a))}</strong>${q.u?`<span class="unc nw">Supplied key · not Moodle-verified${q.acc?", so both answers count":""}.</span>`:""}${esc(q.ee)}${RU&&q.e?`<span class="ru nw">${esc(q.e)}</span>`:""}${a?"":readLink(q)}</div>
- <div class="actions"><button class="btn" data-act="next">${R.i+1<R.deck.length?"Next question →":"See the result"}</button></div>`:`<div class="actions"><button class="btn" data-act="check" ${R.sel===undefined?"disabled":""}>Check answer</button></div><p class="mute small center" style="margin-top:10px">Tap a highlighted word for Russian. Tap the letter or empty space to choose.</p>`}`;
+ <div class="actions"><button class="btn" data-act="next">${R.i+1<R.deck.length?"Next question →":"See the result"}</button></div>`:`<div class="actions"><button class="btn" data-act="check" ${R.sel===undefined?"disabled":""}>Check answer</button></div><p class="mute small center" style="margin-top:10px">Tap any English word for Russian. Tap the letter or empty space to choose.</p>`}`;
  if(a!==undefined){const b=v.querySelector("[data-act=next]");b.focus({preventScroll:true});if(R.justAns){R.justAns=0;v.querySelector(".why").scrollIntoView({behavior:"smooth",block:"nearest"})}}
 }
 function examView(){
@@ -476,8 +478,20 @@ function modal(html){$("modal").innerHTML=html?`<div class="modal" data-act="unm
 
 /* ---------- word translation ---------- */
 const WRE=/[A-Za-z][A-Za-z'’-]*[A-Za-z]|[A-Za-z]/g;
-function lookup(w){let x=w.toLowerCase().replace(/’/g,"'").replace(/'s$/,"").replace(/^'+|'+$/g,"");const d=DICT[x];if(d&&!d[0].startsWith("("))return d;
- if(x.includes("-")){const parts=x.split("-").map(p=>DICT[p]).filter(p=>p&&!p[0].startsWith("("));if(parts.length)return[parts.map(p=>p[0].split(/[,;]/)[0]).join(" + ")]}return null}
+function lookup(w){
+ const x=w.toLowerCase().replace(/’/g,"'").replace(/'s$/,"").replace(/^'+|'+$/g,"");
+ const get=k=>{const a=DICT[k];return a&&a[0]&&!a[0].startsWith("(")?a:null};
+ const direct=get(x);if(direct)return direct;
+ const candidates=[];
+ if(x.endsWith("ies"))candidates.push(x.slice(0,-3)+"y");
+ if(x.endsWith("es"))candidates.push(x.slice(0,-2),x.slice(0,-1));
+ if(x.endsWith("s"))candidates.push(x.slice(0,-1));
+ if(x.endsWith("ing")){const z=x.slice(0,-3);candidates.push(z,z+"e",z.slice(0,-1))}
+ if(x.endsWith("ed")){const z=x.slice(0,-2);candidates.push(z,z+"e",x.slice(0,-1),z.slice(0,-1))}
+ for(const k of candidates){const a=get(k);if(a)return[a[0],k]}
+ if(x.includes("-")){const parts=x.split("-").map(p=>get(p));if(parts.every(Boolean))return[parts.map(p=>p[0].split(/[,;]/)[0]).join(" · ")]}
+ return null
+}
 const phk=s=>s.toLowerCase().replace(/’/g,"'").replace(/\s+/g," ");
 const PRE=new RegExp("(?<![A-Za-z])(?:"+Object.keys(PHR).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replace(/'/g,"['’]").replace(/ /g,"\\s+")).join("|")+")(?![A-Za-z])|"+WRE.source,"gi");
 function wrapWords(root){const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentNode.closest("script,style,.w,.nw,input,select,textarea")?NodeFilter.FILTER_REJECT:/[A-Za-z]/.test(n.data)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT});
@@ -486,7 +500,8 @@ function wrapWords(root){const tw=document.createTreeWalker(root,NodeFilter.SHOW
   if(!out.length)return;if(last<s.length)out.push(document.createTextNode(s.slice(last)));n.replaceWith(...out)})}
 const tip=$("tip");let tipOn=null;
 function showTip(el){const pv=el.classList.contains("ph")&&PHR[phk(el.textContent)],tr=pv?[pv]:lookup(el.textContent);if(!tr)return;
- tip.innerHTML=`<small>${esc(el.textContent)}${tr[1]?" ← "+esc(tr[1]):""}</small><b>${esc(tr[0])}</b>`;
+ const details=pv?(el.textContent.match(WRE)||[]).map(w=>({w,t:lookup(w)})).filter(x=>x.t):[];
+ tip.innerHTML=`<small>${esc(el.textContent)}${tr[1]?" ← "+esc(tr[1]):""}</small><b>${esc(tr[0])}</b>${details.length>1?`<div class="tip-words">${details.map(x=>`<div>${esc(x.w)} — ${esc(x.t[0])}</div>`).join("")}</div>`:""}`;
  if(tipOn)tipOn.classList.remove("on");tipOn=el;el.classList.add("on");
  const b=el.getBoundingClientRect();tip.style.left="0px";tip.style.top="0px";tip.classList.add("show");const t=tip.getBoundingClientRect();
  let x=Math.min(Math.max(8,b.left+b.width/2-t.width/2),innerWidth-t.width-8),y=b.top-t.height-8;if(y<70)y=b.bottom+8;tip.style.left=x+"px";tip.style.top=y+"px"}

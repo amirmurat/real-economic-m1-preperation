@@ -203,6 +203,36 @@ h1{font-size:clamp(34px,8vw,44px);line-height:1}
 .notes ul,.notes ol{margin:8px 0 12px}.notes li{line-height:1.55}.notes li .lt{font-weight:750}.notes p.mute.small{font-size:12px;line-height:1.45;opacity:.87;padding:8px 0;border-top:1px solid var(--line)}.notes li.trap{line-height:1.5}.notes .nw{overflow-wrap:anywhere}.rubox .notes{font-size:15px}
 
 #tip .tip-words{font-size:12px;line-height:1.4;margin-top:7px;padding-top:6px;border-top:1px solid currentColor;opacity:.9;max-height:115px;overflow:auto}#tip{max-width:min(320px,calc(100vw - 16px))}
+
+/* Question-level micro-lessons: one idea per panel, clear hierarchy, optional depth. */
+.learn{margin-top:18px;border:1px solid var(--line);border-radius:18px;background:var(--paper);padding:15px;overflow:hidden}
+.learn-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.learn-status{font-weight:800;font-size:14px}.learn-status.yes{color:var(--ok)}.learn-status.no{color:var(--bad)}
+.learn-source{font-size:11px;line-height:1.4;border:1px solid var(--line);border-radius:999px;padding:4px 8px;color:var(--mute)}
+.learn-source.uncertain{color:var(--warn)}
+.learn-label{display:block;font-size:11.5px;line-height:1.4;font-weight:750;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:0 0 7px}
+.learn-answer{padding:13px 14px;background:var(--okbg);border-radius:12px;border-left:3px solid var(--ok);line-height:1.5;margin:8px 0 12px;font-size:16px}
+.learn-rule{padding:12px 14px;border-radius:12px;background:var(--accbg);border-left:3px solid var(--acc);margin:10px 0}
+.learn-rule p,.learn-why p,.learn-picked p{margin:0;line-height:1.6;font-size:15px;overflow-wrap:anywhere}
+.learn-why{padding:13px 3px 12px;line-height:1.6}
+.learn-picked{background:var(--badbg);border-left:3px solid var(--bad);padding:11px 13px;border-radius:12px;margin:6px 0 12px}
+.learn-alert{background:color-mix(in srgb,var(--warn) 12%,var(--paper));border:1px solid color-mix(in srgb,var(--warn) 35%,var(--line));border-radius:12px;color:var(--ink);font-size:13px;line-height:1.5;padding:10px 12px;margin:10px 0}
+.learn-details{border-top:1px solid var(--line);margin:8px 0;padding:0}
+.learn-details summary,.review-all summary{padding:12px 2px;font-size:14px;font-weight:650;cursor:pointer;min-height:44px;line-height:1.5;color:var(--acc)}
+.learn-details ul{list-style:none;padding:0;margin:0 0 8px;display:grid;gap:8px}
+.learn-opt{background:var(--sunk);border-radius:12px;border:1px solid var(--line);padding:11px 12px}
+.learn-opt.yes{border-color:var(--ok);background:var(--okbg)}.learn-opt.no{border-color:var(--bad);background:var(--badbg)}
+.learn-opt-title{display:flex;gap:9px;align-items:flex-start;font-size:14px;line-height:1.5;font-weight:600}
+.learn-letter{border:1px solid var(--line);border-radius:7px;min-width:25px;height:25px;display:inline-grid;place-items:center;text-transform:uppercase;flex-shrink:0;background:var(--paper)}
+.learn-tag{display:block;font-size:11px;color:var(--mute);margin-top:3px}.learn-opt p{font-size:13.5px;margin:8px 0 0;line-height:1.6}
+.learn-topic{padding:4px 3px}.learn-topic .notes{font-size:14px}.review-all .rev{padding:12px 0;border-bottom:1px solid var(--line)}
+@media(max-width:480px){.learn{padding:12px;border-radius:14px}.learn-answer,.learn-rule{padding:10px 12px}.learn-rule p,.learn-why p,.learn-picked p{font-size:14px}.learn-opt-title{font-size:13.5px}}
+
+.review-entry{border-bottom:1px solid var(--line);margin:0;padding:0}
+.review-entry>summary{list-style:none;display:flex;gap:10px;align-items:flex-start;cursor:pointer;min-height:48px;padding:14px 3px;font-size:14px;line-height:1.5;font-weight:600;color:var(--ink)}
+.review-entry>summary::-webkit-details-marker{display:none}.review-entry>summary::after{content:"›";margin-left:auto;font-size:22px;color:var(--mute);line-height:1.2}
+.review-entry[open]>summary::after{content:"⌄"}.review-index{color:var(--mute);flex-shrink:0}.review-mark{display:block;font-size:11px;line-height:1.5;margin-top:4px}.review-mark.yes{color:var(--ok)}.review-mark.no{color:var(--bad)}
+.review-body{padding-bottom:12px}.review-body .learn{margin-top:0}
 </style>
 </head>
 <body>
@@ -413,7 +443,7 @@ function hist(){const h=HIST[HV];if(!h){show("home");return}const ok=h.res.filte
  $("view").innerHTML=`<div class="center"><p class="eyebrow">${esc(h.title)} · ${fmtD(h.d)}</p><p class="score">${ok} / ${h.ids.length}</p><p class="mute" style="margin:0">${Math.round(ok/h.ids.length*100)}% correct</p></div>
  ${wr.length?`<div class="actions"><button class="btn" data-redo="${wr.join(",")}">Practice the ${wr.length} wrong question${wr.length===1?"":"s"}</button></div>`:""}
  ${weakList(h.ids,h.res)}
- ${wr.length?`<p class="label">Wrong answers</p>${wr.map(id=>{const q=byId[id];return`<div class="rev"><p class="q">${esc(q.q)}</p><p class="small" style="margin:4px 0"><b>Correct: ${esc(q.o[q.a])}</b></p><p class="small mute" style="margin:4px 0">${esc(q.ee)}</p>${readLink(q)}</div>`}).join("")}`:""}`;
+ ${wr.length?`<p class="label">Wrong answers</p>${wr.map((id,i)=>reviewEntry(byId[id],i,undefined,false)).join("")}`:""}`;
  setHash("#plan")}
 
 /* reader: one topic per screen */
@@ -441,6 +471,39 @@ const readLink=q=>{if(!q.ln)return"";const l=K.find(x=>x.id===q.ln[0]),p=l.parts
 function weakList(ids,res){const by={};ids.forEach((id,k)=>{const t=byId[id].t;by[t]=by[t]||{n:0,w:0};by[t].n++;if(!res[k])by[t].w++});
  const rows=Object.entries(by).sort((a,b)=>b[1].w-a[1].w||b[1].w/b[1].n-a[1].w/a[1].n);
  return`<p class="label">Lectures by number of mistakes</p><div class="list weak">${rows.map(([t,v],k)=>`<div class="item"><span class="num">${k+1}</span><span class="tx"><b>${TOPIC[t]} · ${TNAME[t]}</b><span>${v.w} wrong of ${v.n}</span><div class="bars"><i style="width:${Math.round(v.w/v.n*100)}%"></i></div></span></div>`).join("")}</div>`}
+
+function sourceBadge(q){
+ if(q.verified)return '<span class="learn-source confirmed nw">Moodle · graded key</span>';
+ if(q.id.startsWith("ru"))return '<span class="learn-source uncertain nw">Supplied exam · key not graded</span>';
+ return '<span class="learn-source uncertain nw">RK1 · reconstructed options</span>'
+}
+function lessonView(q,pick,good,order){
+ const lesson=q.lesson,chosen=Number.isInteger(pick)&&pick>=0&&pick<q.o.length,wrong=chosen&&!okAns(q,pick);
+ if(!lesson)return '<div class="why">'+esc(q.ee)+'</div>'+readLink(q);
+ const ix=order||q.o.map((_,i)=>i),correct=(q.acc||[q.a]).map(i=>esc(q.o[i])).join(" / ");
+ const items=ix.map((i,n)=>`<li class="learn-opt ${isRight(q,i)?"yes":i===pick?"no":""}"><div class="learn-opt-title"><span class="learn-letter nw">${LET[n]}</span><span>${esc(q.o[i])}${isRight(q,i)?'<small class="learn-tag nw">✓ Key</small>':i===pick?'<small class="learn-tag nw">Your choice</small>':""}</span></div><p lang="ru" class="nw">${esc(lesson.why[i])}</p></li>`).join("");
+ return `<section class="learn" aria-label="Answer explanation"><div class="learn-head"><span class="learn-status ${good?"yes":"no"} nw">${good?"✓ Correct":"✕ Review this"}</span>${sourceBadge(q)}</div>
+ <div class="learn-answer"><span class="learn-label nw">Answer in this test</span><b>${correct}</b></div>
+ <div class="learn-rule"><span class="learn-label nw">Remember this · запомни</span><p>${esc(lesson.en)}</p></div>
+ ${["t36","t41","t47","t56","ru6","ru11","ru17","rk8","rk3","rk13","t16","t17","t23","t44","t60","ru9","ru15","ru22","ru23","ru25"].includes(q.id)?'<div class="learn-alert nw">Важно: учитывай формулировку и источник ключа. Теория и конкретный вариант теста могут отличаться.</div>':""}
+ <div class="learn-why nw" lang="ru"><span class="learn-label">Разбор и логика</span><p>${esc(lesson.ru)}</p></div>
+ ${wrong?`<div class="learn-picked nw" lang="ru"><span class="learn-label">Почему твой вариант не подходит</span><p>${esc(lesson.why[pick])}</p></div>`:""}
+ <details class="learn-details"><summary class="nw">Разобрать все варианты (${q.o.length})</summary><ul>${items}</ul></details>
+ <details class="learn-details"><summary class="nw">Связанная теория и источник</summary><div class="learn-topic"><p class="small mute"> ${esc(partOf(q.ln.join("/")).l.title)} · ${esc(partOf(q.ln.join("/")).p.h)}</p><div class="notes">${partOf(q.ln.join("/")).p.b}</div>${readLink(q)}</div></details>
+ </section>`;
+}
+
+function reviewEntry(q,i,pick,good,order){
+ const ix=order||q.o.map((_,n)=>n);
+ return `<details class="review-entry" data-review="${esc(q.id)}" data-pick="${Number.isInteger(pick)?pick:""}" data-good="${good?"1":"0"}" data-order="${ix.join(",")}"><summary><span class="review-index nw">${i+1}.</span><span>${esc(q.q)}<small class="review-mark ${good?"yes":"no"} nw">${good?"✓ Correct":"✕ Review"}</small></span></summary><div class="review-body"></div></details>`
+}
+document.addEventListener("toggle",e=>{
+ const t=e.target;if(!t?.open||!t.dataset?.review)return;
+ const box=t.querySelector(".review-body");if(!box||box.dataset.loaded)return;
+ const q=byId[t.dataset.review],pick=t.dataset.pick===""?undefined:Number(t.dataset.pick);
+ box.innerHTML=lessonView(q,pick,t.dataset.good==="1",t.dataset.order.split(",").map(Number));
+ box.dataset.loaded="1";structure(box);wrapWords(box)
+},true);
 function runner(){
  const v=$("view");
  if(R.i>=R.deck.length){const ok=R.res.filter(x=>x).length,n=R.deck.length;if(!R.logged){R.logged=1;if(R.key==="MISS")addHist(R.title,R.deck,R.res);else addHist(R.title,R.deck,R.res);if(String(R.key).startsWith("top:")){CO.since++;CO.diagBatches=0}if(R.key==="SPRINT-DIAG")CO.diagBatches=(CO.diagBatches||0)+1;if(R.key==="SPRINT-TRAPS")CO.trapsDone=1;if(R.key==="SPRINT-MIX")CO.lastFinal=Date.now();if(R.key==="MIXED")CO.since=0;if(R.key==="ALL"&&ok===n)CO.final=1;ls.set("mg6-coach",CO)}
@@ -449,13 +512,13 @@ function runner(){
   v.innerHTML=`<div class="center"><p class="eyebrow">${esc(R.title)}</p><p class="score">${ok} / ${n}</p><p class="mute" style="margin:0">${Math.round(ok/n*100)}% correct</p></div>
   ${R.coach?`<p class="center mute">${ok===n?"All right. Well done.":`${n-ok} wrong. I'll take you back to what you missed.`}</p><div class="actions"><button class="btn" data-act="home">Continue →</button></div>${R.key==="ALL"||R.key==="DIAG"?weakList(R.deck,R.res):""}`:""}${R.coach?"":`<div class="actions">${nx?`<button class="btn" data-readl="${nx.id}">Next: ${esc(nx.id==="TR"?"Common traps":nx.title)} →</button>`:`<button class="btn" data-act="home">Back to the plan</button>`}
   ${ok<n&&R.key!=="MISS"?`<button class="btn ghost" data-act="mstart">Fix the ${m} mistake${m===1?"":"s"}</button>`:""}<button class="btn quiet" data-act="again">Try again</button></div>
-  ${R.key==="ALL"?weakList(R.deck,R.res):""}`}`;return}
+  ${R.key==="ALL"?weakList(R.deck,R.res):""}`}<details class="topics review-all"><summary>Review answers · ${R.deck.length}</summary>${R.deck.map((id,i)=>reviewEntry(byId[id],i,R.pick[i],!!R.res[i],P(id))).join("")}</details>`;return}
  const id=R.deck[R.i],q=byId[id],a=R.res[R.i],pk=R.pick[R.i];
  v.innerHTML=`<p class="eyebrow">${esc(R.title)}</p><div class="meta" style="margin-top:2px"><span>Question ${R.i+1} of ${R.deck.length}</span><span>${esc(src(q.s))}</span></div><div class="prog"><i style="width:${R.i/R.deck.length*100}%"></i></div>
  ${ruTog()}<p class="q">${esc(q.q)}</p>${RU?`<p class="ru nw">${esc(q.rq)}</p>`:""}<div class="opts">${P(id).map((m,n)=>`<button class="opt ${a!==undefined?"fin":""} ${a!==undefined&&isRight(q,m)?"right":""} ${a!==undefined&&m===pk&&!isRight(q,m)?"pick":""} ${a===undefined&&R.sel===m?"sel":""}" data-o="${n}" ${a!==undefined?'aria-disabled="true"':""}><b class="nw">${LET[n]}</b><span>${esc(q.o[m])}${RU?`<small class="ru nw">${esc(q.ro[m]||"")}</small>`:""}</span></button>`).join("")}</div>
- ${a!==undefined?`<div class="why ${a?"":"bad"}"><strong>${a?"Correct":"Not quite. The answer is "+(q.acc?q.acc.map(x=>L(id,x)).join(" or "):L(id,q.a))}</strong>${q.u?`<span class="unc nw">Supplied key · not Moodle-verified${q.acc?", so both answers count":""}.</span>`:""}${esc(q.ee)}${RU&&q.e?`<span class="ru nw">${esc(q.e)}</span>`:""}${a?"":readLink(q)}</div>
+ ${a!==undefined?`${lessonView(q,pk,a,P(id))}
  <div class="actions"><button class="btn" data-act="next">${R.i+1<R.deck.length?"Next question →":"See the result"}</button></div>`:`<div class="actions"><button class="btn" data-act="check" ${R.sel===undefined?"disabled":""}>Check answer</button></div><p class="mute small center" style="margin-top:10px">Tap any English word for Russian. Tap the letter or empty space to choose.</p>`}`;
- if(a!==undefined){const b=v.querySelector("[data-act=next]");b.focus({preventScroll:true});if(R.justAns){R.justAns=0;v.querySelector(".why").scrollIntoView({behavior:"smooth",block:"nearest"})}}
+ if(a!==undefined){const b=v.querySelector("[data-act=next]");b.focus({preventScroll:true});if(R.justAns){R.justAns=0;v.querySelector(".learn").scrollIntoView({behavior:"smooth",block:"nearest"})}}
 }
 function examView(){
  if(E.done)return examResult();
@@ -472,7 +535,7 @@ function examResult(){const ok=E.deck.filter((id,n)=>okAns(byId[id],E.ans[n])).l
  $("view").innerHTML=`<div class="center"><p class="eyebrow">${esc(E.title)}</p><p class="score">${ok} / ${n}</p><p class="mute" style="margin:0">${Math.round(ok/n*100)}% correct</p></div>
  <div class="actions"><button class="btn" data-act="home">Back to the plan</button>${ok<n?`<button class="btn ghost" data-act="mstart">Fix the mistakes</button>`:""}</div>
  ${weakList(E.deck,res)}
- <details class="topics"><summary>Review every answer</summary>${E.deck.map((id,k)=>{const q=byId[id],a=E.ans[k],good=okAns(q,a);return`<div class="rev"><div class="meta"><span>${k+1}. ${esc(src(q.s))}</span><strong style="color:var(${good?"--ok":"--bad"})">${good?"Correct":"Wrong"}</strong></div><p class="q">${esc(q.q)}</p>${!good?`<p class="small" style="margin:4px 0">Your answer: ${a===undefined?"no answer":esc(q.o[a])}</p>`:""}<p class="small" style="margin:4px 0"><b>Correct: ${(q.acc||[q.a]).map(x=>esc(q.o[x])).join(" / ")}</b>${q.u?` <span class="unc nw">(not Moodle-verified)</span>`:""}</p><p class="small mute" style="margin:4px 0">${esc(q.ee)}</p>${good?"":readLink(q)}</div>`}).join("")}</details>`;
+ <details class="topics"><summary>Review every answer</summary>${E.deck.map((id,k)=>reviewEntry(byId[id],k,E.ans[k],okAns(byId[id],E.ans[k]),P(id))).join("")}</details>`;
 }
 function modal(html){$("modal").innerHTML=html?`<div class="modal" data-act="unmodal"><div class="card" role="dialog" aria-modal="true">${html}</div></div>`:"";if(html){structure($("modal"));wrapWords($("modal"))}}
 
@@ -522,7 +585,7 @@ document.addEventListener("click",e=>{if(lpFired){e.preventDefault();e.stopImmed
 
 let FC=0,FShown=false,FCDeck=CARDS,FCSeen=ls.get("mg6-cards",{}),FQuery="",FCFromCoach=false;
 function cards(){const list=CARDS.filter(q=>!FQuery||(q.q+" "+q.en+" "+q.ea+" "+q.group).toLowerCase().includes(FQuery.toLowerCase()));$("view").innerHTML=`<h1>Study cards</h1><p class="mute">34 items without a reliable multiple-choice key. ${Object.keys(FCSeen).length} reviewed.</p><input id="fsearch" class="nw" type="search" placeholder="Search cards" value="${esc(FQuery)}" style="width:100%;font:inherit;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink)"><div class="actions"><button class="btn" data-act="fcstart">Review ${list.length} cards</button></div><details class="topics"><summary>All matching cards</summary><div class="list">${list.map(q=>`<button class="item" data-fcard="${q.id}"><span class="num">${FCSeen[q.id]?"✓":"?"}</span><span class="tx"><b>${esc(q.en)}</b><span>${esc(q.group)}</span></span><span class="go">›</span></button>`).join("")}</div></details>`;const input=$("fsearch");input.oninput=()=>{FQuery=input.value;cards();const el=$("fsearch");el.focus();el.setSelectionRange?.(FQuery.length,FQuery.length)}}
-function cardRead(){const q=FCDeck[FC];if(!q){show("cards");return}$("view").innerHTML=`<p class="eyebrow">${esc(q.group)} · Study card</p><div class="meta"><span>${FC+1} of ${FCDeck.length}</span></div><div class="prog"><i style="width:${(FC+1)/FCDeck.length*100}%"></i></div><p class="q">${esc(q.en)}</p>${q.en!==q.q?`<p class="ru nw">${esc(q.q)}</p>`:""}${FShown?`<div class="why"><strong>Study answer · not graded</strong>${esc(q.ea)}<p class="mute small">${esc(q.note)}</p></div><div class="actions"><button class="btn" data-act="fcnext">${FC+1<FCDeck.length?"Next card →":"Finish"}</button></div>`:`<div class="actions"><button class="btn" data-act="fcreveal">Reveal answer</button></div>`}`;}
+function cardRead(){const q=FCDeck[FC];if(!q){show("cards");return}$("view").innerHTML=`<p class="eyebrow">${esc(q.group)} · Study card</p><div class="meta"><span>${FC+1} of ${FCDeck.length}</span></div><div class="prog"><i style="width:${(FC+1)/FCDeck.length*100}%"></i></div><p class="q">${esc(q.en)}</p>${q.en!==q.q?`<p class="ru nw">${esc(q.q)}</p>`:""}${FShown?`<div class="why"><strong>Study answer · not graded</strong>${esc(q.ea)}<p class="mute small">${esc(q.note)}</p></div><div class="learn-why nw" lang="ru"><span class="learn-label">Разбор и логика</span><p>${esc(q.lesson?.ru||"")}</p></div><details class="learn-details"><summary class="nw">Связанная теория и источник</summary><div class="notes">${partOf(q.ln.join("/")).p.b}</div></details><div class="actions"><button class="btn" data-act="fcnext">${FC+1<FCDeck.length?"Next card →":"Finish"}</button></div>`:`<div class="actions"><button class="btn" data-act="fcreveal">Reveal answer</button></div>`}`;}
 
 /* events */
 document.addEventListener("click",e=>{

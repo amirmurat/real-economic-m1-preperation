@@ -1,7 +1,7 @@
-# Management — study coach
+# Management — source-reviewed study coach
 
-Port of the Marketing trainer (amirmurat/-), retaining its UI and mechanics: adaptive diagnostic, lecture reader, weak-topic coaching, mixed review, final check, test selection, saved attempts, history, time tracking, Russian word tooltips, light/dark/system themes, exam date and exam simulation.
+12 lectures, 49 short bilingual topics with source references. 102 graded practice items: 59 Moodle-confirmed, 16 reconstructed RK1, 27 from the supplied English transcript of the Russian-stream exam (unverified key). 34 ungraded study cards. Notes distinguish lecture evidence, supplied keys, and conflicting formulations of motivation, controlling and Lewin's leadership. Previous reconstructed Russian-stream progress is invalidated; unrelated question progress remains. Exam simulation uses only Moodle-confirmed items. Marketing interface and adaptive study mechanics retained.
 
-Data: 98 scored practice questions (59 confirmed Moodle, 39 reconstructed), 38 unscored cards, 12 lecture summaries. Russian exam questions translated into English; original Russian text retained. Russian help includes full question translations and option term hints; not every option has a full sentence translation. Notes are condensed study summaries, not verbatim lectures. One graded Lewin question conflicts with the slides; explanation distinguishes them. The exam date is user-configurable and not assumed. Exam simulation draws 30 confirmed Moodle questions. Old progress migrates from management-trainer-v1. Marketing repository unchanged.
+Sources: management.zip (AlmaU Gulnara Ayazbayeva lectures and presentations, Moodle attempts, exam preparation guide), user-provided RK1 key, Pasted markdown.md (27 exam questions). No official key for missing questions is invented. Some original RK1 options remain reconstructed and some translations are keyword hints.
 
 https://amirmurat.github.io/real-economic-m1-preperation/

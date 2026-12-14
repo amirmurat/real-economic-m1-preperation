@@ -198,6 +198,9 @@ h1{font-size:clamp(34px,8vw,44px);line-height:1}
 
 /* Management adaptation: retain the Marketing design; keep exam navigation tucked away. */
 @media(max-width:480px){main{padding-left:14px;padding-right:14px}.top .in{padding-left:14px;padding-right:14px}.opt{min-height:54px}.actions{padding-bottom:env(safe-area-inset-bottom)}}
+
+/* Source-reviewed study notes: one concept per block, source tucked beneath. */
+.notes ul,.notes ol{margin:8px 0 12px}.notes li{line-height:1.55}.notes li .lt{font-weight:750}.notes p.mute.small{font-size:12px;line-height:1.45;opacity:.87;padding:8px 0;border-top:1px solid var(--line)}.notes li.trap{line-height:1.5}.notes .nw{overflow-wrap:anywhere}.rubox .notes{font-size:15px}
 </style>
 </head>
 <body>
@@ -239,6 +242,7 @@ const missIds=()=>Q.filter(q=>isMiss(q.id)).map(q=>q.id);
 function record(id,ok){const s={...st(id)};s.n++;s.la=Date.now();if(ok){s.c++;s.s++}else{s.w++;s.s=0;s.t=Date.now()}ST[id]=s;save()}
 
 if(!Object.keys(ST).length){const old=ls.get("management-trainer-v1",null);if(old){for(const q of Q){if(old.mastered?.[q.id])ST[q.id]={n:1,c:1,w:0,s:1,la:Date.now()};else if(old.mistakes?.[q.id])ST[q.id]={n:1,c:0,w:1,s:0,t:Date.now(),la:Date.now()}}save()}}
+if(!ls.get("mg6-source-audit-v1",false)){for(const id of Object.keys(ST))if(id.startsWith("ru"))delete ST[id];for(const k of Object.keys(BEST))if(k==="ALL"||k==="DIAG"||k.startsWith("lec:")||k.includes("Exam RU"))delete BEST[k];if((RUN?.R?.deck||RUN?.E?.deck||[]).some(id=>id.startsWith("ru"))){RUN=null;ls.set("mg6-run",null)}HIST=HIST.filter(h=>!h.ids.some(id=>id.startsWith("ru")));ls.set("mg6-hist",HIST);CO.final=0;ls.set("mg6-coach",CO);save();ls.set("mg6-source-audit-v1",true)}
 /* state */
 let view="home",RL=null,RK=0,R=null,E=null,tick=null;
 const THEMES=[["auto","Theme: auto"],["light","Theme: light"],["dark","Theme: dark"]];
@@ -287,14 +291,14 @@ function more(){
  ${m?`<p class="label">Mistakes</p><div class="list"><button class="item" data-act="mstart"><span class="num" style="background:var(--badbg);color:var(--bad)">${m}</span><span class="tx"><b>Fix your mistakes</b><span>Questions you answered wrong. Each leaves after 2 correct answers in a row.</span></span><span class="go">›</span></button></div>`:""}
  ${weak}${hist}
  <p class="label">Lectures</p><div class="list">${K.map((l,i)=>{const d=lecDone(l),h=!d&&(RD[l.id]||BEST[quizKey(l)]!==undefined),now=(ns.l&&ns.l.id===l.id)||(ns.x&&ns.x.key.split("/")[0]===l.id);return`<button class="item ${now?"now":""}" data-lec="${l.id}"><span class="num ${d?"done":h?"half":""}">${d?"✓":l.id==="TR"?"!":i+1}</span><span class="tx"><b>${esc(l.id==="TR"?"Common traps":l.title+". "+l.name)}</b><span>${lecStatus(l)}</span></span><span class="go">›</span></button>`}).join("")}</div>
- <p class="label">Study cards</p><div class="list"><button class="item" data-act="cards"><span class="num">38</span><span class="tx"><b>Exam guide and uncertain answers</b><span>Recall first, reveal the study answer</span></span><span class="go">›</span></button></div><p class="label">Final practice</p><div class="list">
+ <p class="label">Study cards</p><div class="list"><button class="item" data-act="cards"><span class="num">34</span><span class="tx"><b>Exam guide and uncertain answers</b><span>Recall first, reveal the study answer</span></span><span class="go">›</span></button></div><p class="label">Final practice</p><div class="list">
  ${TESTS.filter(t=>t.rk).map(t=>`<button class="item" data-test="${esc(t.key)}"><span class="num">${esc(t.name.slice(-1))}</span><span class="tx"><b>${esc(t.name)}: full midterm</b><span>${t.ids.length} questions${BEST[t.key]!==undefined?` · best ${BEST[t.key]}/${t.ids.length}`:""}</span></span><span class="go">›</span></button>`).join("")}
  <button class="item" data-act="all"><span class="num">∑</span><span class="tx"><b>All ${Q.length} questions</b><span>Shows your weakest lectures at the end${BEST.ALL!==undefined?` · best ${BEST.ALL}/${Q.length}`:""}</span></span><span class="go">›</span></button>
  <button class="item" data-act="mix"><span class="num">⏱</span><span class="tx"><b>Exam simulation</b><span>30 graded Moodle questions, 60 minutes, answers at the end</span></span><span class="go">›</span></button>
  <button class="item" data-act="weekly"><span class="num">≡</span><span class="tx"><b>Weekly tests</b><span>${TESTS.filter(t=>!t.rk).length} short Moodle test sets</span></span><span class="go" id="wkgo">${WK?"⌄":"›"}</span></button>
  <div class="sub ${WK?"open":""}">${TESTS.filter(t=>!t.rk).map(t=>`<button class="item" data-test="${esc(t.key)}" style="padding-left:62px"><span class="tx"><b>${esc(t.name)}</b><span>${t.ids.length} questions${BEST[t.key]!==undefined?` · best ${BEST[t.key]}/${t.ids.length}`:""}</span></span><span class="go">›</span></button>`).join("")}</div>
  </div>
- <details class="foot"><summary>About the questions</summary><p>59 graded questions from Moodle Test 1–12; 39 reconstructed practice questions from the English RK1 and Russian exam. 38 additional study cards have no verified multiple-choice key. The Russian exam wording was reconstructed and translated; reconstructed items are labeled. Notes are compact bilingual study summaries based on the provided lectures and question bank. Full Russian questions and key-term hints are available; not every answer option has a full sentence translation. Progress stays in this browser.</p></details>`;
+ <details class="foot"><summary>About the questions</summary><p>59 Moodle-graded questions, 16 RK1 questions with reconstructed distractors, and all 27 questions from the supplied Russian-stream English transcript. 34 additional cards are not graded. Every topic cites the lecture pages or the supplied exam when the exact detail is not in the lecture. The supplied exam key is not independently Moodle-verified. Where lectures and graded tests disagree, both formulations are explained. Progress stays in this browser.</p></details>`;
  setHash("#more");
 }
 let WK=false;
@@ -310,12 +314,57 @@ function structure(root){root.querySelectorAll(".notes").forEach(n=>{
   if(lis.length>=3&&leads.length===lis.length&&leads.filter(l=>/^(\d|stage|step|first|second|third|fourth|level|phase)|\d{4}|\d(st|nd|rd|th)\b/i.test(l.textContent)).length>=3)ul.classList.add("tl")})})}
 
 /* ---------- coach: one action at a time ---------- */
-let EXD=ls.get("mg6-exam",null);const examAt=()=>EXD?new Date(EXD).getTime():NaN;
+const DEFAULT_EXAM="2026-12-15T16:00:00+05:00";
+if(!ls.get("mg6-deadline-v1",false)){ls.set("mg6-exam",DEFAULT_EXAM);ls.set("mg6-deadline-v1",true)}
+let EXD=ls.get("mg6-exam",DEFAULT_EXAM);const examAt=()=>EXD?new Date(EXD).getTime():NaN;
+const HR=3600000,MN=60000;
+function studyWindow(now=Date.now()){
+ const exam=examAt(),leave=exam-3.5*HR,arrival=exam-.5*HR,sleep=exam-16.5*HR,wake=exam-8.5*HR,morning=exam-8*HR;
+ const phase=!Number.isFinite(exam)||now>=exam?"normal":now>=arrival?"arrival":now>=leave?"travel":now>=morning?"morning":now>=sleep?"rest":"evening";
+ const available=Math.floor(.85*(Math.max(0,leave-Math.max(now,morning))+Math.max(0,sleep-now))/MN);
+ return{phase,exam,leave,arrival,sleep,wake,morning,available,untilLeave:Math.max(0,(leave-now)/MN)}
+}
+const clock=ms=>new Date(ms).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Almaty"});
+const due=id=>isMiss(id)&&(st(id).s===0||Date.now()-(st(id).la||0)>=15*MN);
+function balanced(pool,n){
+ const buckets=[pool.filter(q=>q.verified),pool.filter(q=>q.id.startsWith("ru")),pool.filter(q=>!q.verified&&!q.id.startsWith("ru"))],order=[0,1,0,2,0,1],taken={},ids=[];
+ buckets.forEach(b=>b.sort((a,b)=>(st(a.id).la||0)-(st(b.id).la||0)||a.id.localeCompare(b.id,undefined,{numeric:true})));
+ for(let i=0;ids.length<n&&buckets.some(b=>b.length);i++){
+ let b=buckets[order[i%6]];if(!b.length)b=buckets.find(b=>b.length);
+ let j=0;for(let k=1;k<b.length;k++)if((taken[b[k].t]||0)<(taken[b[j].t]||0))j=k;
+ const q=b.splice(j,1)[0];taken[q.t]=(taken[q.t]||0)+1;ids.push(q.id)
+ }return ids
+}
+function sprintStep(now=Date.now()){
+ const w=studyWindow(now),un=Q.filter(q=>!st(q.id).n),miss=Q.filter(q=>due(q.id)),weak=weakTopics().map(x=>({...x,ids:qsFor(x.key).filter(due)})).filter(x=>x.ids.length),cards=CARDS.filter(q=>!FCSeen[q.id]),traps=["t36","t41","t56"].filter(id=>byId[id]);
+ const review=(pool,n,title)=>({kind:"sprintreview",w,ids:balanced(pool,n),title});
+ if(w.phase==="normal")return null;
+ if(w.phase==="rest")return{kind:"rest",w};
+ if(w.phase==="arrival")return{kind:"arrival",w};
+ if(w.phase==="travel")return review(miss.length?miss:Q.filter(q=>q.verified),5,"Passenger review");
+ if(RUN&&(RUN.R||RUN.E))return{kind:"resume",w};
+ if(w.phase==="morning"&&w.untilLeave<=35){
+  if(miss.length)return review(miss,6,"Final mistakes");
+  if(!CO.trapsDone)return{kind:"sprintreview",w,ids:traps,title:"Exam traps"};
+  if(cards.length)return{kind:"sprintcards",w,ids:cards.slice(0,5).map(q=>q.id)};
+  return review(Q,5,"Final quick recall")
+ }
+ if(un.length&&(!weak.length||(CO.diagBatches||0)<2))return{kind:"sprintdiag",w,ids:balanced(un,12),remaining:un.length};
+ if(weak.length){const x=weak[0];return{kind:x.read?"check":"read",w,x,n:x.ids.length,left:weak.length,again:!x.read&&!!TRD[x.key],sprint:true}}
+ if(un.length)return{kind:"sprintdiag",w,ids:balanced(un,12),remaining:un.length};
+ if(!CO.trapsDone)return{kind:"sprintreview",w,ids:traps,title:"Exam traps"};
+ if(cards.length&&(!CO.lastFinal||now-CO.lastFinal<30*MN))return{kind:"sprintcards",w,ids:cards.slice(0,6).map(q=>q.id)};
+ if(w.phase==="morning"&&w.untilLeave>=85&&!CO.sprintExam)return{kind:"sprintexam",w};
+ if(!CO.lastFinal||now-CO.lastFinal>=30*MN)return review(Q.filter(q=>!isMiss(q.id)).length?Q.filter(q=>!isMiss(q.id)):Q,15,"Mixed recall");
+ if(cards.length)return{kind:"sprintcards",w,ids:cards.slice(0,6).map(q=>q.id)};
+ return review(Q.filter(q=>!isMiss(q.id)).length?Q.filter(q=>!isMiss(q.id)):Q,8,"Spaced recall")
+}
 const fmtX=ms=>new Date(ms).toLocaleString("en-GB",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
 const mins=ms=>{const m=Math.round(ms/60000);return m<60?m+" min":Math.floor(m/60)+" h "+String(m%60).padStart(2,"0")+" min"};
 const today=()=>new Date().toLocaleDateString("en-CA");
 const mastered=()=>Q.filter(q=>{const s=st(q.id);return s.n&&s.s>0}).length;
 function coachStep(){
+ const sprint=sprintStep();if(sprint)return sprint;
  if(RUN&&(RUN.R||RUN.E))return{kind:"resume"};
  const un=Q.filter(q=>!st(q.id).n).map(q=>q.id);
  if(un.length)return{kind:"diag",ids:un,first:un.length===Q.length};
@@ -325,9 +374,15 @@ function coachStep(){
  if(BEST.ALL===Q.length&&CO.final)return{kind:"done"};
  return{kind:"final"}}
 function home(){
- const c=coachStep(),mm=mastered(),left=examAt()-Date.now(),td=TM.day[today()]||{read:0,test:0};
+ const c=coachStep(),mm=mastered(),left=examAt()-Date.now(),td=TM.day[today()]||{read:0,test:0},w=studyWindow();
  let h,why,btn;
- if(c.kind==="resume"){const x=RUN.R||RUN.E,done=RUN.R?RUN.R.res.filter(v=>v!==undefined).length:RUN.E.ans.filter(v=>v!==undefined).length;h=`Finish: ${esc(x.title)}`;why=`You stopped at ${done} of ${x.deck.length}. Let's finish it first.`;btn=`<button class="btn" data-act="resume">Continue</button>`}
+ if(c.kind==="rest"){h="Sleep and consolidate";why="Protect your sleep. Morning study starts at "+clock(w.morning)+". No overnight cramming.";btn='<button class="btn" data-act="more">Optional materials</button>'}
+ else if(c.kind==="arrival"){h="Settle in for the exam";why="Check the room and rest. No intensive study in the arrival buffer.";btn='<button class="btn" data-act="more">Optional materials</button>'}
+ else if(c.kind==="sprintdiag"){h="Find weak spots";why=c.remaining+" unseen questions. Short mixed batches cover different lectures and both streams; the coach returns to mistakes.";btn='<button class="btn" data-act="sprintgo">Start '+c.ids.length+' questions</button>'}
+ else if(c.kind==="sprintcards"){h="Recall exam-guide concepts";why="Try to recall the definition before revealing the study answer. These cards are not official keys.";btn='<button class="btn" data-act="sprintgo">Review '+c.ids.length+' cards</button>'}
+ else if(c.kind==="sprintreview"){h=c.title;why=w.phase==="travel"?"Only if you are a passenger. Do not study while driving. Rest is fine.":c.title==="Exam traps"?"Three known differences between lecture theory and graded test keys.":"Retrieve the answer from memory, then check the explanation.";btn='<button class="btn" data-act="sprintgo">Start '+c.ids.length+' questions</button>'}
+ else if(c.kind==="sprintexam"){h="Practice under exam conditions";why="30 Moodle-graded questions, 60 minutes, with time left to review mistakes.";btn='<button class="btn" data-act="sprintgo">Start practice exam</button>'}
+ else if(c.kind==="resume"){const x=RUN.R||RUN.E,done=RUN.R?RUN.R.res.filter(v=>v!==undefined&&v!==null).length:RUN.E.ans.filter(v=>v!==undefined&&v!==null).length;h=`Finish: ${esc(x.title)}`;why=`You stopped at ${done} of ${x.deck.length}. Let's finish it first.`;btn=`<button class="btn" data-act="resume">Continue</button>`}
  else if(c.kind==="diag"){h=c.first?"Step 1: find your weak spots":"Finish the diagnostic";why=c.first?`Answer all ${Q.length} questions once. Don't worry about mistakes: they show me what to teach you.`:`${c.ids.length} question${c.ids.length===1?"":"s"} you have never answered. After them I'll know all your weak spots.`;btn=`<button class="btn" data-act="cdiag">Start: ${c.ids.length} questions</button>`}
  else if(c.kind==="read"||c.kind==="check"){const {l,p}=partOf(c.x.key),words=p.b.replace(/<[^>]+>/g," ").split(/\s+/).length,rm=Math.max(1,Math.round(words/130));
   h=`${c.kind==="read"?(c.again?"Read again":"Read"):"Test yourself"}: ${esc(p.h)}`;
@@ -335,18 +390,17 @@ function home(){
   btn=c.kind==="read"?`<div class="actions" style="margin-top:0"><button class="btn" data-focus="${c.x.key}">Read the topic</button><button class="btn quiet" data-chk="${c.x.key}">I know it · test me now (${c.n})</button></div>`:`<button class="btn" data-chk="${c.x.key}">Start: ${c.n} question${c.n===1?"":"s"}</button>`}
  else if(c.kind==="mixed"){h="Quick review";why=`A 1-minute check so older topics don't fade: ${c.ids.length} questions you already got right.`;btn=`<button class="btn" data-act="cmixed">Start: ${c.ids.length} questions</button>`}
  else if(c.kind==="final"){h=`Final check: all ${Q.length} questions`;why=`No weak topics left. Now prove it on everything. Goal: ${Q.length} of ${Q.length}.`;btn=`<button class="btn" data-act="cfinal">Start the final check</button>`}
- else{h="100%. You're ready.";why=`You answered all ${Q.length} questions right. Sleep well. If you want, do one exam simulation: 30 questions, 60 minutes.`;btn=`<button class="btn" data-act="mix">Exam simulation</button>`}
- const wt=weakTopics().length,hl=left/3600000,studyH=Math.max(0,hl-(hl>12?9.5:1.5));
- const pace=left>0&&wt?`<li>About ${Math.max(1,Math.ceil(wt/Math.max(1,studyH)))} weak topic${wt===1?"":"s"} per hour keeps you on track (${wt} left, about ${Math.round(studyH)} study hours left after sleep and the road).</li>`:"";
- $("view").innerHTML=`<div class="next coach"><p class="k">Your coach · what to do now</p><h2>${h}</h2><p class="why2">${why}</p>${btn}</div>
+ else{h="100% on the practice bank.";why=`You answered all ${Q.length} questions right. Sleep well. If you want, do one exam simulation: 30 questions, 60 minutes.`;btn=`<button class="btn" data-act="mix">Exam simulation</button>`}
+ const pace=w.phase==="normal"?"":`<li>Leave by <b>${clock(w.leave)}</b> · 3 h travel + 30 min buffer.</li><li>${w.phase==="evening"?"Tonight until "+clock(w.sleep)+"; sleep 8 h. Morning "+clock(w.morning)+"–"+clock(w.leave)+".":w.phase==="morning"?"Finish intensive study before departure.":w.phase==="rest"?"Wake at "+clock(w.wake)+".":"Optional passenger review only."} ${w.phase==="evening"||w.phase==="morning"?"About "+mins(w.available*MN)+" usable study time left after breaks.":""}</li>`;
+ $("view").innerHTML=`<div class="next coach"><p class="k">${w.phase==="normal"?"Your coach · what to do now":"Exam sprint · "+w.phase}</p><h2>${h}</h2><p class="why2">${why}</p>${btn}</div>
  <p class="mast"><span>Mastered</span><span><b>${mm}</b> of ${Q.length} · ${Math.round(mm/Q.length*100)}%</span></p><div class="bars"><i style="width:${mm/Q.length*100}%"></i></div>
- <ul class="facts"><li>${left>0?`Exam in <b>${mins(left)}</b> (${fmtX(examAt())}).`:`${EXD?`Exam time: ${fmtX(examAt())}.`:"Exam date not set."}`} <button data-act="stats" class="nw" style="border:0;background:none;color:var(--acc);padding:0;cursor:pointer;text-decoration:underline;font-size:inherit">Change</button></li>${pace}<li>Today: ${mins(td.read)} reading, ${mins(td.test)} on tests.</li></ul>
+ <p class="mute small" style="margin:6px 0">Seen ${Q.filter(q=>st(q.id).n).length}/${Q.length} · ${missIds().length} mistakes to revisit · ${CARDS.filter(q=>FCSeen[q.id]).length}/${CARDS.length} cards</p><ul class="facts"><li>${left>0?`Exam in <b>${mins(left)}</b> (${fmtX(examAt())}).`:`${EXD?`Exam time: ${fmtX(examAt())}.`:"Exam date not set."}`} <button data-act="stats" class="nw" style="border:0;background:none;color:var(--acc);padding:0;cursor:pointer;text-decoration:underline;font-size:inherit">Change</button></li>${pace}<li>Today: ${mins(td.read)} reading, ${mins(td.test)} on tests.</li></ul>
  <button class="btn quiet morebtn" data-act="more">More: lectures, tests, history</button>`;
  setHash("#plan")}
 function stats(){const days=Object.entries(TM.day).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,7),tops=Object.entries(TM.top).sort((a,b)=>b[1]-a[1]).slice(0,10);
  $("view").innerHTML=`<h1>Your time and exam</h1><p class="mute">Counted only while you are active on a topic or a test.</p>
  <p class="label">Exam date and time</p><p class="nw"><input type="datetime-local" id="exd" value="${EXD?new Date(examAt()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,16):""}" style="font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)"></p>
- <p class="label">Total</p><table class="st"><tr><td>Reading</td><td>${mins(TM.read)}</td></tr><tr><td>Tests</td><td>${mins(TM.test)}</td></tr><tr><td>Mastered questions</td><td>${mastered()} of ${Q.length}</td></tr></table>
+ <p class="mute small">Plan reserves 3 h travel, 30 min arrival buffer, 8 h sleep and 15% breaks. Recommended departure: ${Number.isFinite(examAt())?clock(studyWindow().leave):"—"} (Almaty time).</p><p class="label">Total</p><table class="st"><tr><td>Reading</td><td>${mins(TM.read)}</td></tr><tr><td>Tests</td><td>${mins(TM.test)}</td></tr><tr><td>Mastered questions</td><td>${mastered()} of ${Q.length}</td></tr></table>
  ${days.length?`<p class="label">By day</p><table class="st">${days.map(([d,v])=>`<tr><td>${d}</td><td>${mins(v.read)} reading · ${mins(v.test)} tests</td></tr>`).join("")}</table>`:""}
  ${tops.length?`<p class="label">Reading time by topic</p><table class="st">${tops.map(([k,v])=>{try{return`<tr><td>${esc(partOf(k).p.h)}</td><td>${mins(v)}</td></tr>`}catch(e){return""}}).join("")}</table>`:""}`;setHash("#stats")}
 ["pointerdown","keydown","scroll"].forEach(ev=>addEventListener(ev,()=>{lastAct=Date.now()},{passive:true}));
@@ -387,7 +441,7 @@ function weakList(ids,res){const by={};ids.forEach((id,k)=>{const t=byId[id].t;b
  return`<p class="label">Lectures by number of mistakes</p><div class="list weak">${rows.map(([t,v],k)=>`<div class="item"><span class="num">${k+1}</span><span class="tx"><b>${TOPIC[t]} · ${TNAME[t]}</b><span>${v.w} wrong of ${v.n}</span><div class="bars"><i style="width:${Math.round(v.w/v.n*100)}%"></i></div></span></div>`).join("")}</div>`}
 function runner(){
  const v=$("view");
- if(R.i>=R.deck.length){const ok=R.res.filter(x=>x).length,n=R.deck.length;if(!R.logged){R.logged=1;if(R.key==="MISS")addHist(R.title,R.deck,R.res);else addHist(R.title,R.deck,R.res);if(String(R.key).startsWith("top:"))CO.since++;if(R.key==="MIXED")CO.since=0;if(R.key==="ALL"&&ok===n)CO.final=1;ls.set("mg6-coach",CO)}
+ if(R.i>=R.deck.length){const ok=R.res.filter(x=>x).length,n=R.deck.length;if(!R.logged){R.logged=1;if(R.key==="MISS")addHist(R.title,R.deck,R.res);else addHist(R.title,R.deck,R.res);if(String(R.key).startsWith("top:")){CO.since++;CO.diagBatches=0}if(R.key==="SPRINT-DIAG")CO.diagBatches=(CO.diagBatches||0)+1;if(R.key==="SPRINT-TRAPS")CO.trapsDone=1;if(R.key==="SPRINT-MIX")CO.lastFinal=Date.now();if(R.key==="MIXED")CO.since=0;if(R.key==="ALL"&&ok===n)CO.final=1;ls.set("mg6-coach",CO)}
   if(R.key&&(BEST[R.key]===undefined||ok>BEST[R.key])){BEST[R.key]=ok;save()}
   const m=missIds().length;const nx=R.after?K.find(x=>x.id===R.after):null;
   v.innerHTML=`<div class="center"><p class="eyebrow">${esc(R.title)}</p><p class="score">${ok} / ${n}</p><p class="mute" style="margin:0">${Math.round(ok/n*100)}% correct</p></div>
@@ -397,7 +451,7 @@ function runner(){
  const id=R.deck[R.i],q=byId[id],a=R.res[R.i],pk=R.pick[R.i];
  v.innerHTML=`<p class="eyebrow">${esc(R.title)}</p><div class="meta" style="margin-top:2px"><span>Question ${R.i+1} of ${R.deck.length}</span><span>${esc(src(q.s))}</span></div><div class="prog"><i style="width:${R.i/R.deck.length*100}%"></i></div>
  ${ruTog()}<p class="q">${esc(q.q)}</p>${RU?`<p class="ru nw">${esc(q.rq)}</p>`:""}<div class="opts">${P(id).map((m,n)=>`<button class="opt ${a!==undefined?"fin":""} ${a!==undefined&&isRight(q,m)?"right":""} ${a!==undefined&&m===pk&&!isRight(q,m)?"pick":""} ${a===undefined&&R.sel===m?"sel":""}" data-o="${n}" ${a!==undefined?'aria-disabled="true"':""}><b class="nw">${LET[n]}</b><span>${esc(q.o[m])}${RU?`<small class="ru nw">${esc(q.ro[m]||"")}</small>`:""}</span></button>`).join("")}</div>
- ${a!==undefined?`<div class="why ${a?"":"bad"}"><strong>${a?"Correct":"Not quite. The answer is "+(q.acc?q.acc.map(x=>L(id,x)).join(" or "):L(id,q.a))}</strong>${q.u?`<span class="unc nw">Reconstructed practice key${q.acc?", so both answers count":""}.</span>`:""}${esc(q.ee)}${RU&&q.e?`<span class="ru nw">${esc(q.e)}</span>`:""}${a?"":readLink(q)}</div>
+ ${a!==undefined?`<div class="why ${a?"":"bad"}"><strong>${a?"Correct":"Not quite. The answer is "+(q.acc?q.acc.map(x=>L(id,x)).join(" or "):L(id,q.a))}</strong>${q.u?`<span class="unc nw">Supplied key · not Moodle-verified${q.acc?", so both answers count":""}.</span>`:""}${esc(q.ee)}${RU&&q.e?`<span class="ru nw">${esc(q.e)}</span>`:""}${a?"":readLink(q)}</div>
  <div class="actions"><button class="btn" data-act="next">${R.i+1<R.deck.length?"Next question →":"See the result"}</button></div>`:`<div class="actions"><button class="btn" data-act="check" ${R.sel===undefined?"disabled":""}>Check answer</button></div><p class="mute small center" style="margin-top:10px">Tap a highlighted word for Russian. Tap the letter or empty space to choose.</p>`}`;
  if(a!==undefined){const b=v.querySelector("[data-act=next]");b.focus({preventScroll:true});if(R.justAns){R.justAns=0;v.querySelector(".why").scrollIntoView({behavior:"smooth",block:"nearest"})}}
 }
@@ -411,12 +465,12 @@ function examView(){
 }
 const fmt=ms=>Math.floor(ms/60000)+":"+String(Math.floor(ms/1000)%60).padStart(2,"0");
 function tickFn(){if(!E||E.done){clearInterval(tick);return}const left=E.end-Date.now();if(left<=0){finishExam();return}const el=$("tm");if(el){el.textContent=fmt(left);el.classList.toggle("low",left<120000)}}
-function finishExam(){if(!E||E.done)return;E.done=true;addHist(E.title,E.deck,E.deck.map((id,n)=>okAns(byId[id],E.ans[n])));modal("");clearInterval(tick);E.deck.forEach((id,n)=>record(id,okAns(byId[id],E.ans[n])));const ok=E.deck.filter((id,n)=>okAns(byId[id],E.ans[n])).length;if(E.key&&(BEST[E.key]===undefined||ok>BEST[E.key])){BEST[E.key]=ok;save()}if(view==="quiz")render()}
+function finishExam(){if(!E||E.done)return;E.done=true;if(E.key==="SPRINT-EXAM"){CO.sprintExam=1;ls.set("mg6-coach",CO)}addHist(E.title,E.deck,E.deck.map((id,n)=>okAns(byId[id],E.ans[n])));modal("");clearInterval(tick);E.deck.forEach((id,n)=>record(id,okAns(byId[id],E.ans[n])));const ok=E.deck.filter((id,n)=>okAns(byId[id],E.ans[n])).length;if(E.key&&(BEST[E.key]===undefined||ok>BEST[E.key])){BEST[E.key]=ok;save()}if(view==="quiz")render()}
 function examResult(){const ok=E.deck.filter((id,n)=>okAns(byId[id],E.ans[n])).length,n=E.deck.length,res=E.deck.map((id,k)=>okAns(byId[id],E.ans[k]));
  $("view").innerHTML=`<div class="center"><p class="eyebrow">${esc(E.title)}</p><p class="score">${ok} / ${n}</p><p class="mute" style="margin:0">${Math.round(ok/n*100)}% correct</p></div>
  <div class="actions"><button class="btn" data-act="home">Back to the plan</button>${ok<n?`<button class="btn ghost" data-act="mstart">Fix the mistakes</button>`:""}</div>
  ${weakList(E.deck,res)}
- <details class="topics"><summary>Review every answer</summary>${E.deck.map((id,k)=>{const q=byId[id],a=E.ans[k],good=okAns(q,a);return`<div class="rev"><div class="meta"><span>${k+1}. ${esc(src(q.s))}</span><strong style="color:var(${good?"--ok":"--bad"})">${good?"Correct":"Wrong"}</strong></div><p class="q">${esc(q.q)}</p>${!good?`<p class="small" style="margin:4px 0">Your answer: ${a===undefined?"no answer":esc(q.o[a])}</p>`:""}<p class="small" style="margin:4px 0"><b>Correct: ${(q.acc||[q.a]).map(x=>esc(q.o[x])).join(" / ")}</b>${q.u?` <span class="unc nw">(reconstructed key)</span>`:""}</p><p class="small mute" style="margin:4px 0">${esc(q.ee)}</p>${good?"":readLink(q)}</div>`}).join("")}</details>`;
+ <details class="topics"><summary>Review every answer</summary>${E.deck.map((id,k)=>{const q=byId[id],a=E.ans[k],good=okAns(q,a);return`<div class="rev"><div class="meta"><span>${k+1}. ${esc(src(q.s))}</span><strong style="color:var(${good?"--ok":"--bad"})">${good?"Correct":"Wrong"}</strong></div><p class="q">${esc(q.q)}</p>${!good?`<p class="small" style="margin:4px 0">Your answer: ${a===undefined?"no answer":esc(q.o[a])}</p>`:""}<p class="small" style="margin:4px 0"><b>Correct: ${(q.acc||[q.a]).map(x=>esc(q.o[x])).join(" / ")}</b>${q.u?` <span class="unc nw">(not Moodle-verified)</span>`:""}</p><p class="small mute" style="margin:4px 0">${esc(q.ee)}</p>${good?"":readLink(q)}</div>`}).join("")}</details>`;
 }
 function modal(html){$("modal").innerHTML=html?`<div class="modal" data-act="unmodal"><div class="card" role="dialog" aria-modal="true">${html}</div></div>`:"";if(html){structure($("modal"));wrapWords($("modal"))}}
 
@@ -451,8 +505,8 @@ document.addEventListener("click",e=>{if(lpFired){e.preventDefault();e.stopImmed
 
 
 
-let FC=0,FShown=false,FCDeck=CARDS,FCSeen=ls.get("mg6-cards",{}),FQuery="";
-function cards(){const list=CARDS.filter(q=>!FQuery||(q.q+" "+q.en+" "+q.ea+" "+q.group).toLowerCase().includes(FQuery.toLowerCase()));$("view").innerHTML=`<h1>Study cards</h1><p class="mute">38 items without a reliable multiple-choice key. ${Object.keys(FCSeen).length} reviewed.</p><input id="fsearch" class="nw" type="search" placeholder="Search cards" value="${esc(FQuery)}" style="width:100%;font:inherit;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink)"><div class="actions"><button class="btn" data-act="fcstart">Review ${list.length} cards</button></div><details class="topics"><summary>All matching cards</summary><div class="list">${list.map(q=>`<button class="item" data-fcard="${q.id}"><span class="num">${FCSeen[q.id]?"✓":"?"}</span><span class="tx"><b>${esc(q.en)}</b><span>${esc(q.group)}</span></span><span class="go">›</span></button>`).join("")}</div></details>`;const input=$("fsearch");input.oninput=()=>{FQuery=input.value;cards();const el=$("fsearch");el.focus();el.setSelectionRange?.(FQuery.length,FQuery.length)}}
+let FC=0,FShown=false,FCDeck=CARDS,FCSeen=ls.get("mg6-cards",{}),FQuery="",FCFromCoach=false;
+function cards(){const list=CARDS.filter(q=>!FQuery||(q.q+" "+q.en+" "+q.ea+" "+q.group).toLowerCase().includes(FQuery.toLowerCase()));$("view").innerHTML=`<h1>Study cards</h1><p class="mute">34 items without a reliable multiple-choice key. ${Object.keys(FCSeen).length} reviewed.</p><input id="fsearch" class="nw" type="search" placeholder="Search cards" value="${esc(FQuery)}" style="width:100%;font:inherit;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink)"><div class="actions"><button class="btn" data-act="fcstart">Review ${list.length} cards</button></div><details class="topics"><summary>All matching cards</summary><div class="list">${list.map(q=>`<button class="item" data-fcard="${q.id}"><span class="num">${FCSeen[q.id]?"✓":"?"}</span><span class="tx"><b>${esc(q.en)}</b><span>${esc(q.group)}</span></span><span class="go">›</span></button>`).join("")}</div></details>`;const input=$("fsearch");input.oninput=()=>{FQuery=input.value;cards();const el=$("fsearch");el.focus();el.setSelectionRange?.(FQuery.length,FQuery.length)}}
 function cardRead(){const q=FCDeck[FC];if(!q){show("cards");return}$("view").innerHTML=`<p class="eyebrow">${esc(q.group)} · Study card</p><div class="meta"><span>${FC+1} of ${FCDeck.length}</span></div><div class="prog"><i style="width:${(FC+1)/FCDeck.length*100}%"></i></div><p class="q">${esc(q.en)}</p>${q.en!==q.q?`<p class="ru nw">${esc(q.q)}</p>`:""}${FShown?`<div class="why"><strong>Study answer · not graded</strong>${esc(q.ea)}<p class="mute small">${esc(q.note)}</p></div><div class="actions"><button class="btn" data-act="fcnext">${FC+1<FCDeck.length?"Next card →":"Finish"}</button></div>`:`<div class="actions"><button class="btn" data-act="fcreveal">Reveal answer</button></div>`}`;}
 
 /* events */
@@ -460,10 +514,10 @@ document.addEventListener("click",e=>{
  const nl=e.target.closest("[data-note]");if(nl){e.preventDefault();const [l,k]=nl.dataset.note.split("/"),lc=K.find(x=>x.id===l),p=lc.parts[+k];modal(`<p class="eyebrow">${esc(lc.title)} · from the notes</p><h2 style="margin-top:4px">${esc(p.h)}</h2><div class="notes">${p.b}</div><div class="actions"><button class="btn" data-act="unmodal">Back to the question</button></div>`);return}
  if(e.target.classList.contains("modal")){modal("");return}
  const t=e.target.closest("button");if(!t)return;const d=t.dataset;
- if(d.fcard){FCDeck=[CARDS.find(q=>q.id===d.fcard)];FC=0;FShown=false;show("cardRead");return}
+ if(d.fcard){FCFromCoach=false;FCDeck=[CARDS.find(q=>q.id===d.fcard)];FC=0;FShown=false;show("cardRead");return}
  if(d.lec){openRead(d.lec);return}
  if(d.focus){const [l,k]=d.focus.split("/");openRead(l,+k);FOCUS=d.focus;render();return}
- if(d.chk){markRead(d.chk);const {l,p}=partOf(d.chk);startRun(chkIds(d.chk),"Check: "+p.h,"top:"+d.chk);R.coach=1;saveRun();return}
+ if(d.chk){markRead(d.chk);const {l,p}=partOf(d.chk),eligible=qsFor(d.chk).filter(due),ids=studyWindow().phase!=="normal"&&eligible.length?eligible:chkIds(d.chk);startRun(ids,"Check: "+p.h,"top:"+d.chk);R.coach=1;saveRun();return}
  if(d.rdone){markRead(d.rdone);const {l,i}=partOf(d.rdone);if(FOCUS===d.rdone||weakTopics().some(w=>w.key===d.rdone)){FOCUS=null;show("home");return}if(i<l.parts.length-1){RK=i+1;show("read");return}const n=lecQs(l.id).length,nl=K[K.indexOf(l)+1];if(n){startRun(lecQs(l.id),l.title+" quiz",quizKey(l),nl?.id);return}if(nl){openRead(nl.id);return}show("home");return}
  if(d.wexp){WEXP=WEXP===d.wexp?null:d.wexp;render();return}
  if(d.readat){const [l,k]=d.readat.split("/");openRead(l,+k);return}
@@ -476,7 +530,7 @@ document.addEventListener("click",e=>{
  if(d.o!==undefined&&R&&R.res[R.i]===undefined){R.sel=P(R.deck[R.i])[+d.o];render();return}
  if(d.eo!==undefined&&E&&!E.done){E.ans[E.i]=P(E.deck[E.i])[+d.eo];render();return}
  if(d.qn!==undefined&&E&&!E.done){E.i=+d.qn;render();return}
- ({cards(){FQuery="";show("cards")},fcstart(){FCDeck=CARDS.filter(q=>!FQuery||(q.q+" "+q.en+" "+q.ea+" "+q.group).toLowerCase().includes(FQuery.toLowerCase()));if(!FCDeck.length)return;FC=0;FShown=false;show("cardRead")},fcreveal(){FShown=true;FCSeen[FCDeck[FC].id]=true;ls.set("mg6-cards",FCSeen);render()},fcnext(){FC++;FShown=false;show(FC>=FCDeck.length?"cards":"cardRead")},resume(){if(!RUN)return;PERM=RUN.PERM||{};if(RUN.E){E=RUN.E;E.ans=E.ans.map(x=>x===null?undefined:x);R=null;clearInterval(tick);tick=setInterval(tickFn,1000);if(Date.now()>=E.end){view="quiz";finishExam();render();return}}else{R=RUN.R;R.res=R.res.map(x=>x===null?undefined:x);R.pick=R.pick.map(x=>x===null?undefined:x);E=null}show("quiz")},
+ ({cards(){FCFromCoach=false;FQuery="";show("cards")},fcstart(){FCFromCoach=false;FCDeck=CARDS.filter(q=>!FQuery||(q.q+" "+q.en+" "+q.ea+" "+q.group).toLowerCase().includes(FQuery.toLowerCase()));if(!FCDeck.length)return;FC=0;FShown=false;show("cardRead")},fcreveal(){FShown=true;FCSeen[FCDeck[FC].id]=true;ls.set("mg6-cards",FCSeen);render()},fcnext(){FC++;FShown=false;show(FC>=FCDeck.length?(FCFromCoach?"home":"cards"):"cardRead")},resume(){if(!RUN)return;PERM=RUN.PERM||{};if(RUN.E){E=RUN.E;E.ans=E.ans.map(x=>x===null?undefined:x);R=null;clearInterval(tick);tick=setInterval(tickFn,1000);if(Date.now()>=E.end){view="quiz";finishExam();render();return}}else{R=RUN.R;R.res=R.res.map(x=>x===null?undefined:x);R.pick=R.pick.map(x=>x===null?undefined:x);E=null}show("quiz")},
   check(){if(!R||R.sel===undefined||R.res[R.i]!==undefined)return;const id=R.deck[R.i],n=R.sel,ok=okAns(byId[id],n);R.res[R.i]=ok;R.pick[R.i]=n;R.sel=undefined;R.justAns=1;record(id,ok);render()},
   theme(){TH=THEMES[(THEMES.findIndex(t=>t[0]===TH)+1)%3][0];ls.set("mg6-theme",TH);applyTheme()},
   home(){saveRun();R=null;E=null;clearInterval(tick);show("home")},
@@ -484,6 +538,13 @@ document.addEventListener("click",e=>{
   unmodal(){modal("")},
   ru(){RU=RU?0:1;ls.set("mg6-ru",RU);render()},
   more(){show("more")},stats(){show("stats")},
+  sprintgo(){const c=coachStep();
+   if(c.kind==="sprintcards"){FCFromCoach=true;FCDeck=c.ids.map(id=>CARDS.find(q=>q.id===id));FC=0;FShown=false;show("cardRead");return}
+   if(c.kind==="sprintexam"){startExam(balanced(Q.filter(q=>q.verified),30),"Exam simulation",60,"SPRINT-EXAM");return}
+   if(!c.ids?.length)return;
+   const key=c.kind==="sprintdiag"?"SPRINT-DIAG":c.title==="Exam traps"?"SPRINT-TRAPS":"SPRINT-MIX";
+   startRun(c.ids,c.kind==="sprintdiag"?"Diagnostic: short batch":c.title||"Travel review",key);R.coach=1;saveRun()
+  },
   cdiag(){const c=coachStep();startRun(c.ids,c.first?"Diagnostic":"Diagnostic, the rest",c.first?"ALL":"DIAG");R.coach=1;saveRun()},
   cmixed(){const c=coachStep();startRun(c.ids,"Quick review","MIXED");R.coach=1;saveRun()},
   cfinal(){startRun(Q.map(q=>q.id),"Final check","ALL");R.coach=1;saveRun()},

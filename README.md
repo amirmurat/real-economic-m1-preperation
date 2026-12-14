@@ -1,16 +1,7 @@
-# Management Exam Trainer
+# Management — study coach
 
-Тренажёр подготовки к сессии по менеджменту AlmaU. Заменяет прежний тренажёр экономики в этом репозитории.
+Port of the Marketing trainer (amirmurat/-), retaining its UI and mechanics: adaptive diagnostic, lecture reader, weak-topic coaching, mixed review, final check, test selection, saved attempts, history, time tracking, Russian word tooltips, light/dark/system themes, exam date and exam simulation.
 
-**Сайт:** https://amirmurat.github.io/real-economic-m1-preperation/
+Data: 98 scored practice questions (59 confirmed Moodle, 39 reconstructed), 38 unscored cards, 12 lecture summaries. Russian exam questions translated into English; original Russian text retained. Russian help includes full question translations and option term hints; not every option has a full sentence translation. Notes are condensed study summaries, not verbatim lectures. One graded Lewin question conflicts with the slides; explanation distinguishes them. The exam date is user-configurable and not assumed. Exam simulation draws 30 confirmed Moodle questions. Old progress migrates from management-trainer-v1. Marketing repository unchanged.
 
-## Что внутри
-
-- 60 вопросов из 12 PDF Test 1–12, из них 59 с подтверждёнными ответами 1/1; один вопрос с 0/1 оставлен без ключа.
-- 20 вопросов РК1 английского потока из сообщения студента. Отсутствующие варианты восстановлены; четыре ответа All answers are correct без вариантов оставлены карточками.
-- 27 ответов из Gemini (русский поток): https://share.gemini.google/337as8kbgmlc. Исходные изображения с вопросами не доступны в текстовом представлении, поэтому вопросы и альтернативы реконструированы, а не выдаются за официальные.
-- 29 вопросов из PDF Questions for Exam (нумерация исходника пропускает 16); ответы — учебные подсказки, не официальный ключ.
-
-Тренировка, карточки, фильтр по источникам и темам, поиск, пробный экзамен (30 из 59 подтверждённых вопросов, 60 минут), локальный прогресс и повторение ошибок. Число вопросов реального экзамена не установлено. Порядок вариантов перемешивается. Без регистрации, бэкенда, внешних библиотек и передачи результатов. Открывается напрямую как статический сайт; для локального запуска скачайте index.html и management-bank.js в одну папку.
-
-Ранее опубликованные пути mc2/ и mc2-se/ перенаправляют на новый тренажёр; код экономики сохранён в Git-истории (bef59f5). 
+https://amirmurat.github.io/real-economic-m1-preperation/

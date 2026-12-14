@@ -1,99 +1,516 @@
-<!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#100d1d"><title>Management · Exam Trainer</title>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Management · Final exam prep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>try{const t=JSON.parse(localStorage.getItem("mg6-theme"));if(t&&t!=="auto")document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
-:root{color-scheme:light;--bg:#f3f5f1;--paper:#fff;--ink:#182d2b;--muted:#596d69;--line:#dce5df;--accent:#126c59;--dark:#112a29;--good:#14734f;--bad:#aa3d36;--amber:#9a5c0a}*{box-sizing:border-box}body{margin:0;background:var(--bg);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #68baa6;outline-offset:3px}header{background:var(--dark);color:white;padding:18px 24px}header>div{max-width:1040px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:750;letter-spacing:-.03em;font-size:20px}.tag{color:#b5d5c9;font-size:13px}main{max-width:1040px;margin:0 auto;padding:28px 20px 60px}.hero{padding:28px 0 18px}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.14em;font-weight:750;color:var(--accent)}h1{font-size:clamp(32px,6vw,54px);line-height:1.08;letter-spacing:-.045em;margin:10px 0}h2{line-height:1.25;font-size:23px;letter-spacing:-.02em;margin:0 0 12px}p{margin:0 0 12px}.muted{color:var(--muted)}.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 3px 12px #12352b06}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}.stats .card{padding:16px}.num{font-size:32px;font-weight:750;line-height:1.2}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.btn{border:1px solid var(--line);background:white;color:var(--ink);border-radius:11px;padding:11px 16px;font-weight:650;min-height:46px}.btn.primary{background:var(--accent);color:white;border-color:var(--accent)}.btn:hover:not(:disabled){filter:brightness(.96)}.btn:disabled{opacity:.45;cursor:default}.small{font-size:13px}.space{margin-top:16px}.field{display:flex;flex-direction:column;gap:6px;margin:12px 0;font-weight:650}select,input[type=search]{border:1px solid var(--line);border-radius:10px;padding:11px;background:white;color:var(--ink);width:100%}.pill{display:inline-block;background:#eaf3ee;color:var(--accent);border-radius:30px;font-size:12px;padding:5px 10px;font-weight:650}.bar{height:8px;background:#e2eae4;border-radius:30px;overflow:hidden;margin:12px 0 22px}.bar>div{height:100%;background:var(--accent);transition:width .2s}.quiz{max-width:820px;margin:auto}.topline{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.question{font-size:clamp(20px,4vw,27px);font-weight:650;line-height:1.35;margin:14px 0 20px;overflow-wrap:anywhere}.options{display:grid;gap:10px}.option{display:flex;align-items:flex-start;gap:12px;text-align:left;width:100%;background:white;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:15px;line-height:1.4;overflow-wrap:anywhere}.option:hover:not(:disabled){border-color:var(--accent);background:#f4faf6}.option.selected{border:2px solid var(--accent);background:#eff8f3;padding:14px}.option.correct{border:2px solid var(--good);background:#e9f7ee;padding:14px}.option.wrong{border:2px solid var(--bad);background:#fff1ef;padding:14px}.letter{font-size:13px;font-weight:750;min-width:26px;height:26px;display:grid;place-items:center;border-radius:7px;background:#e8eee9;color:var(--ink);flex:none}.feedback{margin-top:16px;border-radius:12px;padding:15px;background:#edf5ef;overflow-wrap:anywhere}.feedback.bad{background:#fff1ef;color:#812a23}.feedback.warn{background:#fff5e2;color:#79500e}.feedback p:last-child{margin-bottom:0}.nav{display:flex;justify-content:space-between;gap:10px;margin-top:20px}.nav .btn{flex:1}.review{border-top:1px solid var(--line);padding:16px 0}.review:first-child{border-top:0}.review strong{display:block;margin:5px 0}.goodText{color:var(--good)}.badText{color:var(--bad)}.notice{background:#fff8e8;border:1px solid #eed9af;padding:13px 15px;border-radius:12px;color:#765016;font-size:13px}.timer{font-variant-numeric:tabular-nums;font-weight:750}.sr{position:absolute;left:-10000px}.banklist{margin-top:18px}.banklist details{border-bottom:1px solid var(--line);padding:12px 0}.banklist summary{cursor:pointer;font-weight:600}.banklist details p{margin:8px 0}.jump{display:flex;gap:5px;flex-wrap:wrap;margin:14px 0}.jump button{font-size:12px;min-width:32px;height:32px;border-radius:8px;background:white;border:1px solid var(--line);color:var(--ink)}.jump button.active{border:2px solid var(--accent)}.jump button.done{background:#d9efe4}.jump button.miss{background:#f8ded9}.footer{margin-top:24px;text-align:center;color:var(--muted);font-size:12px}@media(max-width:680px){main{padding:16px 12px 40px}.grid{grid-template-columns:1fr}.card{padding:18px}.stats{gap:7px}.stats .card{padding:12px 8px}.num{font-size:25px}.stats .small{font-size:11px}.tag{font-size:11px}header{padding:15px 16px}.btn{padding:10px 13px}.hero{padding:17px 0 8px}}
+/* IDEA: a quiet study plan. One step at a time: read a topic, press Next.
+   Soft paper or soft dark, one muted green accent, Inter only. */
+:root{color-scheme:light;--bg:#fbf4ee;--paper:#ffffff;--sunk:#f4ebe4;--ink:#2a2233;--mute:#7b7083;--line:#eadfd8;--acc:#d9407a;--acc2:#7b3fe4;--accbg:#fde9ef;--onacc:#ffffff;--ok:#1f9e7a;--okbg:#e3f5ee;--bad:#d2493f;--badbg:#fde8e5;--amb:#ffe3b8;--warn:#e07a1f;--tipbg:#2a1f3d;--tipfg:#fff6ee;--sh:0 1px 2px rgb(60 20 60/.05),0 8px 24px -12px rgb(90 30 90/.18);--r:18px;--grad:linear-gradient(100deg,#ff8a3d 0%,#f0477a 50%,#8a46e8 100%);--hero:linear-gradient(165deg,#24124d 0%,#5b1d73 38%,#c2346f 70%,#ff8f4a 100%)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1126;--paper:#181b36;--sunk:#13152d;--ink:#ece8f4;--mute:#a19bb6;--line:#2a2d4d;--acc:#ff6fa3;--acc2:#a780ff;--accbg:#2a1d3e;--onacc:#1a0f24;--ok:#4fd1a5;--okbg:#14302b;--bad:#ff8a7e;--badbg:#3a1c26;--amb:#4a3560;--warn:#ffb067;--tipbg:#f3ecff;--tipfg:#1b1530;--sh:0 10px 30px -14px rgb(0 0 0/.6);--grad:linear-gradient(100deg,#ff8a3d 0%,#ff5c8d 50%,#a26bff 100%);--hero:linear-gradient(165deg,#1a0f3d 0%,#4a176a 40%,#b42c68 74%,#ff8a4a 100%)}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1126;--paper:#181b36;--sunk:#13152d;--ink:#ece8f4;--mute:#a19bb6;--line:#2a2d4d;--acc:#ff6fa3;--acc2:#a780ff;--accbg:#2a1d3e;--onacc:#1a0f24;--ok:#4fd1a5;--okbg:#14302b;--bad:#ff8a7e;--badbg:#3a1c26;--amb:#4a3560;--warn:#ffb067;--tipbg:#f3ecff;--tipfg:#1b1530;--sh:0 10px 30px -14px rgb(0 0 0/.6);--grad:linear-gradient(100deg,#ff8a3d 0%,#ff5c8d 50%,#a26bff 100%);--hero:linear-gradient(165deg,#1a0f3d 0%,#4a176a 40%,#b42c68 74%,#ff8a4a 100%)}
 
-:root{color-scheme:dark;--bg:#100d1d;--paper:#21172e;--ink:#fff6eb;--muted:#bfb0cd;--line:#46354f;--accent:#ff9bba;--dark:#100d1d;--good:#76efbc;--bad:#ff8b9f;--amber:#ffc575}
-*{-webkit-tap-highlight-color:transparent}html{scroll-behavior:auto}body{min-height:100vh;min-height:100dvh;background:radial-gradient(ellipse at 82% 0%,#542348 0%,transparent 36%),radial-gradient(ellipse at 0% 40%,#221d40 0%,transparent 60%),var(--bg);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);overflow-x:hidden}button,input,select{touch-action:manipulation}header{background:#130f20ed;border-bottom:1px solid #ffffff15;padding:13px 22px;position:relative}header>div{max-width:920px}.brand{font-weight:950;font-size:18px;letter-spacing:-.045em;text-transform:uppercase}.brand span{color:#ff9bba!important}.tag{color:#e7afcc;letter-spacing:.14em;font-size:10px;font-weight:800;white-space:nowrap}main{max-width:960px;padding:24px 20px calc(40px + env(safe-area-inset-bottom));min-width:0}.hero{position:relative;isolation:isolate;overflow:hidden;border:1px solid #fba9b75c;border-radius:20px;padding:30px 28px 36px;min-height:228px;background:linear-gradient(120deg,#161228 8%,#452047 49%,#a54672 100%);box-shadow:0 12px 40px #0005}
-.hero:before{content:"";position:absolute;z-index:-1;right:-8%;top:-40%;width:70%;aspect-ratio:1;background:radial-gradient(circle,#ffe0a7 0%,#ffa3a0 40%,#f077ad 56%,transparent 57%);opacity:.88}.hero:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,#1b142b 0%,#1b142be0 35%,transparent 100%),linear-gradient(0deg,#1b142b 0%,transparent 40%);pointer-events:none}.hero .eyebrow{color:#ffd3a5;letter-spacing:.2em}.hero h1{font-size:clamp(38px,7vw,70px);line-height:.95;letter-spacing:-.07em;text-transform:uppercase;font-weight:950;color:#fff1d8;text-shadow:3px 4px 0 #431e48;margin:13px 0 15px;overflow-wrap:anywhere}.hero h1 span{display:block;font-size:.51em;letter-spacing:.14em;font-weight:850;color:#ffafd0;margin-top:10px;text-shadow:none}.hero p{color:#f2d8de;max-width:550px;font-size:14px;margin-bottom:0}.hero .hero-code{font-size:10px;letter-spacing:.18em;font-weight:800;color:#ffcbad;margin-top:16px}
-.card{background:linear-gradient(145deg,#251b35,#1d172b);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 24px #0002;padding:22px;min-width:0}.stats{margin:14px 0;gap:10px}.stats .card{position:relative;overflow:hidden;border-top:2px solid #f397bb;padding:15px 14px}.stats .card:nth-child(2){border-top-color:#ffd09b}.stats .card:nth-child(3){border-top-color:#7ee7cd}.num{font-variant-numeric:tabular-nums;color:#ffe8d1;font-size:32px;font-weight:900;letter-spacing:-.04em}.stats .small{line-height:1.3}.grid{gap:14px}.eyebrow{color:#ffadca;font-size:11px;letter-spacing:.16em;font-weight:850}.pill{background:#38253f;border:1px solid #694360;color:#ffc4d7;padding:5px 9px;border-radius:6px;font-size:11px;font-weight:800;letter-spacing:.04em;max-width:100%;overflow-wrap:anywhere}.grid>.card:first-child{border-top:3px solid #ff9dbd}.grid>.card:nth-child(2){border-top:3px solid #ffbf87}h2{font-weight:850;letter-spacing:-.035em}h1{font-weight:900;color:#ffe5cc}.muted{color:var(--muted)}.btn{background:#30233f;border:1px solid #654764;color:#fff2e9;border-radius:10px;min-height:48px;font-weight:750;box-shadow:0 2px 0 #130d1c;transition:transform .1s,filter .1s}.btn.primary{background:linear-gradient(110deg,#ffc17e,#ff91b6 75%,#f591cc);border-color:#ffc5af;color:#27152e;box-shadow:0 3px 0 #9d4c7d}.btn:active:not(:disabled){transform:translateY(2px)}.btn:hover:not(:disabled){filter:brightness(1.08)}.btn:disabled{opacity:.45;box-shadow:none}.field{font-size:13px;color:#d8bedc}.field select,input[type=search]{color:var(--ink);background:#171222;border:1px solid #59405f;border-radius:10px;min-height:48px;font-size:16px;max-width:100%}select option{background:#21172e;color:#fff6eb}.notice{background:#392c27;border-color:#6f5140;color:#ffd4a5}.footer{color:#9d8cad}.quiz{max-width:740px}.quiz>.topline:first-child{gap:8px}.quiz>.topline.space .small:last-child{text-align:right;max-width:65%;overflow-wrap:anywhere}.bar{height:7px;background:#392b43;margin:10px 0 16px}.bar>div{background:linear-gradient(90deg,#ffca84,#ff90bd);box-shadow:0 0 10px #fa8dbb77}.question{font-weight:780;font-size:clamp(20px,4vw,28px);line-height:1.32;margin:10px 0 16px}.options{gap:9px}.option{background:#1a1428;border:1px solid #57405f;color:var(--ink);min-height:54px;padding:14px;align-items:center;line-height:1.42;font-size:16px;border-radius:11px;box-shadow:0 2px 0 #110c1a}.option span:last-child{min-width:0}.option:hover:not(:disabled){background:#38243e;border-color:#ff9bba}.option.selected{border-color:#ff9bba;background:#422640}.option.correct{border-color:#76efbc;background:#17382e}.option.wrong{border-color:#ff8b9f;background:#492331}.option:disabled{cursor:default;opacity:1}.option:disabled:not(.correct):not(.wrong){color:#c0b2cc;box-shadow:none}.letter{background:#392a47;color:#ffd5e4;width:30px;height:30px;border-radius:7px;font-weight:900}.correct .letter{background:#76efbc;color:#123026}.wrong .letter{background:#ff8b9f;color:#3f1723}.selected .letter{background:#ff9bba;color:#331733}.feedback{background:#203b32;border:1px solid #45856b;color:#b3fbd5;padding:13px}.feedback.bad{background:#3e2331;border-color:#865063;color:#ffc0cd}.feedback.warn{background:#392c27;border-color:#78573c;color:#ffdaa4}.feedback .small{margin:6px 0 0}.nav{position:sticky;bottom:0;z-index:4;gap:9px;margin-top:14px;padding:12px 0 calc(10px + env(safe-area-inset-bottom));background:linear-gradient(0deg,#100d1d 85%,#100d1d00);border-radius:10px}.nav .btn:first-child{flex:0 0 34%}.nav .btn:last-child{flex:1}.jump{gap:6px}.jump button{background:#21172e;border-color:#57405f;color:#ecdbea;min-width:42px;height:44px;font-weight:700;font-size:13px}.jump button.active{border-color:#ff9bba}.jump button.done{background:#204638;border-color:#568b73;color:#bcf8dc}.jump button.miss{background:#492331;color:#ffd1d8}.timer{color:#ffd09b;background:#342438;border:1px solid #63465a;border-radius:8px;padding:8px 10px;font-size:16px}.review{border-color:#49364e}.banklist details{border-color:#49364e}.banklist summary{min-height:44px;padding:6px 0;overflow-wrap:anywhere}.goodText{color:#76efbc}.badText{color:#ff9baf}.quiz .topline #leave{font-size:13px;min-height:44px;padding:8px 12px}.mission-result{font-size:clamp(14px,3vw,20px);letter-spacing:.18em;color:#ffbf85;text-transform:uppercase}.quiz:has(.mission-result)>h1{font-size:clamp(52px,12vw,92px);line-height:1;letter-spacing:-.06em;color:#ffd2a1;text-shadow:3px 3px #743f69;margin:12px 0}.quiz:has(.mission-result)>.actions{margin-top:22px}.quiz:has(#bankScope) h1{font-size:clamp(32px,7vw,48px)}.hero-art{position:absolute;right:0;bottom:0;width:52%;height:100%;pointer-events:none;z-index:-1;opacity:.75}.hero-art svg{width:100%;height:100%;object-fit:cover}
-@media(max-width:680px){header{padding:12px 14px;padding-top:calc(12px + env(safe-area-inset-top))}.brand{font-size:15px}.tag{font-size:9px;letter-spacing:.1em}main{padding:12px 12px calc(20px + env(safe-area-inset-bottom));max-width:100%}.hero{padding:22px 16px 18px;min-height:194px;border-radius:15px}.hero h1{font-size:clamp(32px,9vw,54px);margin:10px 0 12px}.hero p{font-size:13px;max-width:90%;line-height:1.45}.hero .hero-code{display:none}.hero-art{width:70%;opacity:.6}.stats{gap:6px;margin:10px 0 12px}.stats .card{padding:10px 8px;border-radius:11px}.num{font-size:26px}.stats .small{font-size:10px;line-height:1.3}.grid{grid-template-columns:1fr;gap:12px}.card{padding:16px;border-radius:14px}.grid h2{margin:9px 0 6px;font-size:22px}.grid p{font-size:14px}.grid .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.grid .actions #practice{grid-column:1/-1}.grid .actions #cards{grid-column:1/-1}.grid #exam,.grid #mistakes,#bank{width:100%}.field{margin:10px 0}.quiz>.topline:first-child{justify-content:space-between;flex-wrap:nowrap}.quiz>.topline:first-child .pill{max-width:42%;text-align:center;white-space:normal}.quiz>.topline:first-child #leave{padding:8px;font-size:12px;white-space:nowrap}.quiz>.topline.space{margin-top:10px;align-items:flex-start}.quiz>.topline.space .small{font-size:11px}.question{font-size:20px;margin:10px 0 14px}.quiz>.card{padding:14px}.option{font-size:16px;min-height:55px;gap:10px;padding:12px}.option.selected,.option.correct,.option.wrong{padding:11px}.letter{width:28px;height:28px;min-width:28px}.bar{margin:8px 0 12px}.nav{padding:10px 0 calc(8px + env(safe-area-inset-bottom));margin-top:8px}.nav .btn{min-height:52px}.timer{font-size:14px;padding:6px 8px}.jump{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}.jump button{width:100%;min-width:0;height:44px}.quiz #end{width:100%}.quiz>.actions{display:grid;grid-template-columns:1fr;gap:9px}.quiz #reveal{width:100%}.quiz #search{font-size:16px}.notice{font-size:12px}.quiz .space{margin-top:12px}}
-@media(max-width:350px){main{padding-left:8px;padding-right:8px}.hero h1{font-size:30px}.hero{padding:18px 12px}.quiz>.card{padding:11px}.quiz>.topline:first-child .pill{font-size:10px}.tag{letter-spacing:0}.stats .small{font-size:9px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+h1,h2,h3{font-weight:650;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(26px,5vw,32px);line-height:1.2;margin:0 0 6px}
+h2{font-size:clamp(22px,4vw,26px);line-height:1.3;margin:0 0 14px}
+h3{font-size:18px;line-height:1.4;margin:0}
+h4{font-size:17px;margin:16px 0 4px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .in{max-width:720px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:10px;min-height:58px}
+.back{border:0;background:none;color:var(--acc);font-weight:600;cursor:pointer;padding:8px 4px;font-size:16px}
+.brand{font-weight:650;font-size:16px;margin-right:auto}
+.themeb{border:1px solid var(--line);background:var(--paper);color:var(--mute);border-radius:10px;height:38px;padding:0 12px;cursor:pointer;font-size:14px}
+main{max-width:720px;margin:0 auto;padding:26px 18px calc(130px + env(safe-area-inset-bottom))}
+.mute{color:var(--mute)}.small{font-size:14.5px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.btn{display:block;width:100%;font-weight:600;font-size:17px;min-height:54px;padding:12px 20px;border-radius:14px;border:1px solid var(--acc);background:var(--acc);color:var(--onacc);cursor:pointer;text-align:center;line-height:1.3}
+.btn.ghost{background:transparent;color:var(--acc)}
+.btn.quiet{background:transparent;border-color:transparent;color:var(--mute);min-height:44px;font-weight:500;font-size:15.5px}
+.btn:disabled{opacity:.4;cursor:default}
+.actions{display:grid;gap:8px;margin-top:22px}
+.label{font-size:13px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);margin:30px 0 10px}
 
+/* home */
+.next{background:var(--accbg);border:1px solid color-mix(in srgb,var(--acc) 30%,transparent);border-radius:18px;padding:22px}
+.next .k{font-size:14px;color:var(--acc);font-weight:600;margin:0}
+.next h2{margin:4px 0 2px}
+.next p{margin:0 0 16px}
+.list{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.item{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:14px 16px;cursor:pointer;line-height:1.4}
+.item:first-child{border-top:0}
+.item:hover{background:var(--sunk)}
+.num{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:600;background:var(--sunk);color:var(--mute)}
+.num.done{background:var(--ok);color:var(--paper)}.num.half{background:var(--accbg);color:var(--acc)}
+.item .tx{flex:1}.item .tx b{display:block;font-weight:600;font-size:16.5px}.item .tx>span{font-size:14px;color:var(--mute)}
+.item .go{flex:none;color:var(--mute);font-size:20px}
+.item.now{background:var(--accbg)}
+.sub{display:none}.sub.open{display:block}
+.welcome{font-size:15.5px;color:var(--mute);margin:0 0 22px}
+.welcome i{font-style:normal;background:var(--amb);border-radius:4px;padding:0 4px;color:var(--ink)}
 
-/* Mobile-first progressive disclosure */
-header{padding:11px 16px;padding-top:calc(11px + env(safe-area-inset-top))}header>div{max-width:620px}.brand{font-size:16px}.tag{font-size:9px}
-main{max-width:660px;padding:16px 14px calc(24px + env(safe-area-inset-bottom))}
-.hero{padding:23px 20px 21px;min-height:0;isolation:isolate;border-radius:17px}.hero h1{font-size:clamp(35px,8vw,54px);margin:8px 0 10px}.hero h1 span{font-size:.42em;letter-spacing:.14em;margin-top:8px}.hero p{font-size:14px;line-height:1.45;max-width:80%}.hero .eyebrow{font-size:10px}.hero-art{width:63%;opacity:.65}
-.home-progress{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 8px}.home-progress strong{font-size:14px;font-weight:800}.home-progress .small{font-size:12px}.home-progress .muted{font-size:12px}.home-track{height:5px;background:#362741;border-radius:10px;overflow:hidden;margin-bottom:18px}.home-track span{display:block;height:100%;background:linear-gradient(90deg,#ffc17e,#ff91b6)}
-.quick{padding:17px;margin-bottom:16px;border-top:2px solid #ff9dbd}.quick h2{font-size:20px;margin:4px 0 4px}.quick p{font-size:13px;margin:0 0 14px}.full{width:100%}.quick .btn{min-height:54px;font-size:16px}
-.menu-title{font-size:11px;color:#bfa9c9;text-transform:uppercase;letter-spacing:.13em;font-weight:800;margin:0 0 9px}.menu{padding:0;overflow:hidden}.menu-row{width:100%;border:0;border-bottom:1px solid #493650;background:transparent;color:var(--ink);display:flex;align-items:center;text-align:left;gap:12px;padding:14px 15px;min-height:61px;cursor:pointer}.menu-row:last-child{border-bottom:0}.menu-row:hover,.menu-row:focus-visible{background:#382440}.menu-row:active{background:#472c4b}.menu-icon{display:grid;place-items:center;flex:0 0 37px;height:37px;background:#39273f;border:1px solid #654762;border-radius:10px;color:#ffd0af;font-size:20px;font-weight:800}.menu-copy{flex:1;min-width:0}.menu-copy strong{display:block;font-size:15px;font-weight:750;line-height:1.3}.menu-copy small{display:block;font-size:12px;color:var(--muted);margin-top:3px}.chev{color:#ffb6cd;font-size:23px;line-height:1}.page-head{display:flex;align-items:center;gap:12px;margin:0 0 18px}.page-head h1{font-size:clamp(25px,6vw,34px);margin:0;line-height:1.15;letter-spacing:-.045em}.icon-btn{display:grid;place-items:center;padding:0;min-height:44px;width:44px;flex:0 0 44px;font-size:21px;box-shadow:none}.setup .field{margin:0 0 16px}.setup .field:last-of-type{margin-bottom:20px}.setup .btn{width:100%}.seg{display:grid;grid-template-columns:1fr 1fr;background:#171222;border:1px solid #59405f;border-radius:11px;padding:4px;gap:4px;margin:0 0 18px}.seg button{min-height:43px;border:0;background:transparent;color:#c8b7d3;font-size:14px;font-weight:750;border-radius:8px}.seg button[aria-pressed=true]{background:#4b2c4a;color:#ffe9ed}.compact-note{font-size:12px;color:var(--muted);margin:10px 0 0}.fold{border:1px solid #493650;border-radius:12px;margin-top:12px;padding:0 13px;background:#1b1428}.fold summary{cursor:pointer;min-height:46px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#e5c8e4;list-style:none}.fold summary::-webkit-details-marker{display:none}.fold summary:after{content:"+";margin-left:auto;color:#ffb0cb;font-size:19px}.fold[open] summary:after{content:"−"}.fold>div,.fold>p{padding:0 0 12px}.fold p{font-size:13px;color:var(--muted);margin:0 0 8px}.fold p:last-child{margin-bottom:0}
-.quiz{max-width:620px}.quiz.active-quiz{padding-bottom:calc(85px + env(safe-area-inset-bottom))}.quiz-head{display:flex;align-items:center;gap:12px;justify-content:space-between;margin-bottom:8px}.quiz-head .icon-btn{width:42px;min-height:42px;flex-basis:42px}.quiz-progress{flex:1;min-width:0;text-align:center}.quiz-progress strong{font-size:14px;letter-spacing:.02em;font-weight:850}.quiz-progress .bar{margin:5px 0 0;height:5px}.quiz-head .timer{font-size:13px;white-space:nowrap}.quiz-meta{display:flex;align-items:center;gap:8px;justify-content:space-between;color:var(--muted);font-size:11px;line-height:1.3;margin:13px 2px 9px}.quiz-meta span:first-child{overflow-wrap:anywhere}.source-chip{font-size:10px;flex:none;border-radius:5px;padding:4px 7px;background:#392e39;color:#ffd0a2;font-weight:700}.source-chip.verified{background:#1d3831;color:#a3ebc7}.quiz-question{padding:0!important;border:0;box-shadow:none;background:transparent}.question{font-size:clamp(20px,4.8vw,26px);font-weight:760;line-height:1.32;margin:6px 2px 18px}.options{gap:9px}.option{min-height:56px}.feedback{margin-top:13px;padding:12px;font-size:14px}.feedback strong{display:block;line-height:1.4}.feedback .fold{margin-top:8px;padding:0 8px;background:transparent;border:0}.feedback .fold summary{min-height:36px;font-size:12px;color:inherit}.feedback .fold p{color:inherit;font-size:12px}.flash-answer{padding:17px;border:1px solid #7c5c5d;border-radius:13px;background:#31253a;color:#ffdfbd;line-height:1.5}.flash-answer strong{font-size:17px}.flash-answer .fold{margin-top:13px}.quiz-dock{position:fixed;z-index:10;bottom:0;left:0;right:0;background:#130f20f5;border-top:1px solid #4d3551;padding:10px 14px calc(10px + env(safe-area-inset-bottom));backdrop-filter:blur(12px)}.dock-inner{max-width:620px;margin:0 auto;display:flex;gap:10px;align-items:center}.dock-inner .icon-btn{min-height:50px;width:49px;flex:0 0 49px}.dock-inner .btn:not(.icon-btn){flex:1;min-height:50px}.dock-inner .skip{color:#dbc6e3;background:#2f233c;border-color:#59405f;box-shadow:none}.quiz .fold.exam-map{margin-top:17px}.exam-map .jump{margin:0 0 12px}.exam-map #end{width:100%}.jump button{min-height:44px}
-.result-hero{padding:27px 18px 24px;text-align:center;background:radial-gradient(ellipse at 50% 0%,#784157 0%,#291b35 58%,#21172e 100%);border:1px solid #926071;border-radius:17px}.result-hero h1{font-size:clamp(54px,15vw,86px);line-height:1;letter-spacing:-.07em;color:#ffd2a1;text-shadow:3px 3px #743f69;margin:10px 0}.result-hero .mission-result{font-size:12px}.result-hero .muted{color:#e5c4d9;font-size:14px;margin:0}.result-primary{margin:16px 0 10px}.result-primary .btn{min-height:52px}.result-home{width:100%;margin-bottom:6px}.review-list{padding-top:0!important}.review{padding:13px 0}.review strong{font-size:14px;line-height:1.4}.review p{font-size:13px;margin:5px 0}.review p.goodText{color:#76efbc}.review p.badText{color:#ff9baf}.review .pill{font-size:10px}.bank-controls{padding:14px}.bank-controls .field{margin:0 0 10px}.bank-controls .field:last-child{margin-bottom:0}.banklist{margin-top:14px}.banklist details{border-bottom:1px solid #493650}.banklist summary{font-size:15px}.banklist details p{font-size:14px}.progress-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}.progress-grid .card{padding:14px}.progress-grid .num{font-size:29px}.progress-grid .small{font-size:12px}.progress-reset{margin-top:14px;width:100%;font-size:13px;color:#e9b2bf}
-@media(max-width:680px){main{padding:11px 12px calc(20px + env(safe-area-inset-bottom))}.hero{padding:19px 15px 17px}.hero h1{font-size:clamp(31px,8.5vw,48px)}.hero p{font-size:13px;max-width:85%}.quick{padding:14px}.menu-row{padding:12px 13px}.page-head{margin-bottom:14px}.quiz.active-quiz{padding-bottom:calc(80px + env(safe-area-inset-bottom))}.quiz-dock{padding-left:12px;padding-right:12px}.question{margin:7px 1px 15px}.quiz .space{margin-top:12px}.quiz .option{padding:13px 11px}.quiz .option.selected,.quiz .option.correct,.quiz .option.wrong{padding:12px 10px}.quiz .feedback .fold{margin:7px 0 0}.bank-controls{padding:12px}.result-hero{padding:23px 14px 20px}}
-@media(max-width:350px){.hero h1{font-size:29px}.menu-icon{flex-basis:32px;height:32px}.menu-row{gap:9px;padding:12px 10px}.quiz-meta{font-size:10px}.source-chip{font-size:9px}.quiz-dock{padding-left:8px;padding-right:8px}}
+/* reader */
+.prog{height:5px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0 22px}.prog i{display:block;height:100%;background:var(--acc)}
+.eyebrow{font-size:14px;color:var(--mute);margin:0}
+.notes{font-size:18px;line-height:1.8}.notes ul,.notes ol{padding-left:22px;margin:8px 0}.notes li{margin:6px 0}.notes p{margin:10px 0}.notes li::marker{color:var(--acc)}
+.notes table{border-collapse:collapse;width:100%;font-size:15.5px;margin:12px 0}.notes td,.notes th{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}.notes th{background:var(--sunk)}
+.notes b{font-weight:600}
+.scroll{overflow-x:auto}
+.warn{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--warn);color:var(--paper);font-weight:700;font-size:13px;margin-right:4px;vertical-align:1px}
+.topics{margin-top:30px;border-top:1px solid var(--line);padding-top:8px}
+.topics summary{cursor:pointer;color:var(--mute);font-size:15px;padding:8px 0}
+.topics ol{margin:6px 0;padding-left:24px;font-size:15.5px}.topics li{margin:4px 0}
+.topics button{background:none;border:0;padding:2px 0;cursor:pointer;text-align:left;color:var(--ink)}.topics li.cur button{color:var(--acc);font-weight:600}
+.tipbox{font-size:15px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 20px;display:flex;gap:10px;align-items:flex-start}
+.tipbox i{font-style:normal;background:var(--amb);border-radius:4px;padding:0 4px;color:var(--ink)}
+.tipbox button{margin-left:auto;border:0;background:none;color:var(--mute);cursor:pointer;font-size:15px}
 
-</style></head><body><header><div><div class="brand">Management<span style="color:#ff9bba"> /</span> VI</div><div class="tag">VICE CITY · STUDY</div></div></header><main id="app"></main><script src="./management-bank.js"></script><script>
-"use strict";
-const B=window.MANAGEMENT_BANK||[], app=document.getElementById("app"), KEY="management-trainer-v1";
-let store={attempts:0,correct:0,answers:0,mastered:{},mistakes:{}};
-try{const saved=JSON.parse(localStorage.getItem(KEY)||"null");if(saved&&typeof saved==="object")store={...store,...saved};}catch{}
-let session=null,timer=null,scope="all",limit="30",query="";
-const titles=["History of Management","Managers","Management Environment","Integrative Managerial Issues","Decision Making / Planning","Planning","Organizational Structure","Motivation","Controlling","Communication","Conflict","Leadership"];
-const e=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch{}};
-const shuffle=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
-const label=g=>g.startsWith("Test ")?g+" · "+titles[Number(g.slice(5))-1]:({"RK1":"РК1 · English stream","RU exam":"Сессия · русский поток (реконструкция)","Exam guide":"Exam preparation guide"}[g]||g);
-const groups=[...new Set(B.map(q=>q.group))];
-const inScope=(q,s)=>s==="all"||s==="tests"&&q.group.startsWith("Test ")||s==="mistakes"&&!!store.mistakes[q.id]||s===q.group;
-const filtered=()=>B.filter(q=>inScope(q,scope));
-const scored=q=>Number.isInteger(q.a)&&q.a>=0&&q.a<q.o.length;
-const verified=q=>q.group.startsWith("Test ")&&scored(q);
-const answer=q=>scored(q)?q.o[q.a]:q.id==="t25"?"Ключ не установлен. В попытке ‘Everything is correct’ получило 0/1. См. Test 6 о целях formal planning.":q.o[0];
-function clearTimer(){if(timer){clearInterval(timer);timer=null}}
+/* questions */
+.meta{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--mute)}
+.q{font-size:clamp(19px,2.4vw,21px);line-height:1.5;font-weight:600;margin:0 0 20px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;display:flex;gap:14px;align-items:flex-start;width:100%;min-height:54px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--paper);cursor:pointer;line-height:1.5;font-size:17px;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.opt:hover:not(.fin){border-color:var(--acc)}
+.opt b{flex:none;width:32px;height:32px;border-radius:8px;display:grid;place-items:center;background:var(--sunk);font-size:14px;font-weight:600}
+.opt.sel{border-color:var(--acc);background:var(--accbg)}.opt.sel b{background:var(--acc);color:var(--onacc)}
+.opt.pick{border-color:var(--bad);background:var(--badbg)}.opt.pick b{background:var(--bad);color:var(--paper)}
+.opt.right{border-color:var(--ok);background:var(--okbg)}.opt.right b{background:var(--ok);color:var(--paper)}
+.opt.fin{cursor:default}.opt.fin .w{cursor:help}
+.why{margin-top:18px;padding:16px 18px;border-radius:14px;background:var(--okbg);font-size:16.5px}
+.why.bad{background:var(--badbg)}
+.why strong{display:block;margin-bottom:4px;color:var(--ok)}.why.bad strong{color:var(--bad)}
+.unc{display:block;font-size:14px;color:var(--warn);margin:0 0 6px}
+.read{display:block;margin-top:10px;color:var(--acc);font-weight:600;text-decoration:none;font-size:15.5px}
+.timer{font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink)}.timer.low{color:var(--bad)}
+.qgrid{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 18px}
+.qn{width:36px;height:36px;border-radius:9px;border:1px solid var(--line);background:var(--paper);cursor:pointer;font-size:14px;display:grid;place-items:center}
+.qn.done{background:var(--accbg);border-color:var(--acc);color:var(--acc)}.qn.cur{outline:2px solid var(--ink);outline-offset:1px}
+.qn.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}.qn.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.score{font-size:56px;font-weight:650;line-height:1;margin:8px 0 4px;letter-spacing:-.02em}
+.center{text-align:center}
+.rev{border-top:1px solid var(--line);padding:16px 0}.rev .q{font-size:17px;margin-bottom:6px}
+.weak .item{cursor:default}.weak .item:hover{background:none}
+.bars{height:5px;background:var(--sunk);border-radius:99px;overflow:hidden;margin-top:6px}.bars i{display:block;height:100%;background:var(--bad)}
+.modal{position:fixed;inset:0;background:rgb(0 0 0/.3);display:grid;place-items:center;z-index:40;padding:16px}
+.modal .card{max-width:560px;width:100%;max-height:85vh;overflow:auto}
 
-function goTop(){window.scrollTo(0,0)}
-function groupOptions(){return '<option value="all">Все материалы</option><option value="tests">Все 12 тестов AlmaU</option>'+groups.map(g=>'<option value="'+e(g)+'">'+e(label(g))+'</option>').join("")}
-function pageHead(title){return '<div class="page-head"><button class="btn icon-btn" id="back" aria-label="Назад">‹</button><h1>'+e(title)+'</h1></div>'}
-function row(id,icon,title,sub){return '<button class="menu-row" id="'+id+'"><span class="menu-icon" aria-hidden="true">'+icon+'</span><span class="menu-copy"><strong>'+e(title)+'</strong>'+(sub?'<small>'+e(sub)+'</small>':'')+'</span><span class="chev" aria-hidden="true">›</span></button>'}
-function home(){goTop();clearTimer();session=null;const total=B.length,mastered=B.filter(q=>scored(q)&&store.mastered[q.id]).length,scoredTotal=B.filter(scored).length,mist=B.filter(q=>store.mistakes[q.id]).length;
-app.innerHTML='<section class="hero"><div class="hero-art" aria-hidden="true"><svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg"><g fill="#28172f"><path d="M0 205h40v-38h20v-18h32v56h19v-76h25v-17h34v93h22v-54h31v54h20v-90h26v-14h29v104h25v-57h27v57h50v35H0z"/><path d="M350 232c-12-53-17-103-10-154l9 1c-5 62 5 103 20 153z"/><path d="M343 84c-24-25-48-32-77-22 21-23 51-25 78 9-12-29-7-49 9-68-6 30-2 46 3 64 17-34 39-45 65-39-31 10-43 28-55 45 22-14 42-12 63 3-29-4-49 2-73 9-8-1-12-2-13-1z"/><path d="M281 240c-2-46 3-85 17-121l5 2c-11 36-15 76-10 119z"/><path d="M300 122c-18-16-34-17-56-11 17-18 38-17 55 1-8-23-3-39 10-52-4 20-4 36-1 51 13-23 30-31 48-27-20 6-32 20-41 32 17-7 30-3 42 8-19-4-34-4-52 3z"/></g></svg></div><div class="eyebrow">Your next mission</div><h1>Management<span>Final exam</span></h1><p>Подготовка к сессии AlmaU</p></section><div class="home-progress"><strong>Прогресс <span class="muted">'+mastered+' / '+scoredTotal+'</span></strong><span class="small muted">'+total+' материалов</span></div><div class="home-track" role="progressbar" aria-label="Изучено вопросов" aria-valuemin="0" aria-valuemax="'+scoredTotal+'" aria-valuenow="'+mastered+'"><span style="width:'+(scoredTotal?mastered/scoredTotal*100:0)+'%"></span></div><article class="card quick"><div class="eyebrow">MISSION 01</div><h2>Быстрая тренировка</h2><p class="muted">10 проверенных вопросов · без таймера</p><button class="btn primary full" id="quick">Начать →</button></article><div class="menu-title">Другие миссии</div><div class="card menu">'+row("setup","≡","Выбрать тему","Тесты и карточки")+row("exam","◷","Пробная сессия","30 вопросов · 60 мин")+row("bank","▤","Банк вопросов",total+" материалов")+row("progress","↗","Мой прогресс",mist?mist+" ошибок для повторения":"Статистика и ошибки")+'</div>';
-document.getElementById("quick").onclick=()=>{const pool=B.filter(verified),fresh=shuffle(pool.filter(q=>!store.mastered[q.id]));const chosen=fresh.concat(shuffle(pool.filter(q=>store.mastered[q.id]))).slice(0,10);start("practice",chosen,"all")};
-document.getElementById("setup").onclick=()=>setupView("practice");
-document.getElementById("exam").onclick=examView;
-document.getElementById("bank").onclick=()=>{query="";bankView()};
-document.getElementById("progress").onclick=progressView;
+/* word translation */
+.w{border-radius:3px;cursor:help}
+.w.ph{text-decoration:underline dotted color-mix(in srgb,var(--mute) 60%,transparent);text-underline-offset:4px}
+.rutog{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:6px 14px;font:inherit;font-size:14.5px;cursor:pointer;margin:0 0 14px}
+.rutog.on{background:var(--sunk)}
+.rubox{background:var(--sunk);border-radius:14px;padding:14px 18px;margin:18px 0 0;font-size:16px;line-height:1.6}
+.rubox .k{font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:0 0 6px}
+.ru{display:block;color:var(--mute);font-size:15px;line-height:1.45;margin-top:4px;font-weight:400}
+p.ru{margin:-6px 0 14px}
+.done-tag{color:var(--ok);font-weight:600}
+.coach .why2{font-size:16.5px;color:var(--ink);margin:6px 0 18px}
+.mast{margin:22px 0 6px;font-size:15px;color:var(--mute);display:flex;justify-content:space-between}
+.mast+.bars i{background:var(--acc)}
+.facts{list-style:none;padding:0;margin:18px 0 0;font-size:15px;color:var(--mute)}.facts li{padding:6px 0;border-top:1px solid var(--line)}
+.morebtn{margin-top:26px}
+table.st{width:100%;border-collapse:collapse;font-size:15px}table.st td{padding:8px 4px;border-top:1px solid var(--line)}table.st td:last-child{text-align:right;white-space:nowrap}
+@media(hover:hover){.w:hover{background:var(--amb)}}.w.on{background:var(--amb)}
+#tip{position:fixed;z-index:50;pointer-events:none;background:var(--tipbg);color:var(--tipfg);padding:8px 12px;border-radius:10px;font-size:15px;line-height:1.35;max-width:min(320px,90vw);box-shadow:0 8px 24px -10px rgb(0 0 0/.35);opacity:0;transition:opacity .12s}
+#tip.show{opacity:1}
+#tip small{display:block;opacity:.7;font-size:12.5px}
+.foot{margin-top:40px;font-size:14px;color:var(--mute)}
+.foot summary{cursor:pointer}
+@media(max-width:600px){main{padding-top:20px}.card,.next{padding:18px}.notes{font-size:17.5px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ===== sunset skin ===== */
+body{background:radial-gradient(1200px 420px at 50% -160px,color-mix(in srgb,#ff8f4a 22%,transparent),transparent 70%),radial-gradient(900px 360px at 100% -120px,color-mix(in srgb,#8a46e8 16%,transparent),transparent 70%),var(--bg);background-attachment:fixed}
+h1,.next h2,.score,.disp{font-family:"Barlow Condensed",Inter,sans-serif;font-weight:800;letter-spacing:.005em;text-transform:uppercase}
+h1{font-size:clamp(34px,8vw,44px);line-height:1}
+.top{background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+@media(max-width:600px){.top{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--bg)}}
+.brand{font-family:"Barlow Condensed",Inter,sans-serif;font-weight:800;font-size:22px;text-transform:uppercase;letter-spacing:.02em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.back{color:var(--acc)}
+.themeb{border-radius:999px;background:var(--paper);box-shadow:var(--sh)}
+.btn{border:0;background:var(--grad);color:#fff;border-radius:16px;box-shadow:0 10px 24px -12px color-mix(in srgb,var(--acc) 70%,transparent);transition:transform .12s,box-shadow .2s,filter .2s;font-weight:650;letter-spacing:.01em}
+.btn:hover:not(:disabled){filter:brightness(1.06);box-shadow:0 14px 30px -12px color-mix(in srgb,var(--acc) 80%,transparent)}
+.btn:active:not(:disabled){transform:scale(.98)}
+.btn.ghost{background:var(--paper);color:var(--acc);border:1.5px solid color-mix(in srgb,var(--acc) 45%,transparent);box-shadow:none}
+.btn.quiet{background:transparent;box-shadow:none;color:var(--mute)}
+.btn:disabled{filter:grayscale(.5)}
+.label{font-family:"Barlow Condensed",Inter,sans-serif;font-size:15px;letter-spacing:.12em;color:var(--mute)}
+.next{position:relative;overflow:hidden;background:var(--hero);border:0;border-radius:26px;padding:26px 24px 24px;color:#fff;box-shadow:0 24px 50px -24px rgb(120 30 90/.6)}
+.next::before{content:"";position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;background:linear-gradient(180deg,#ffe7a3 0%,#ffb35c 45%,#ff6a7d 100%);-webkit-mask:linear-gradient(180deg,#000 48%,transparent 48%),repeating-linear-gradient(180deg,#000 0 9px,transparent 9px 15px);mask:linear-gradient(180deg,#000 48%,transparent 48%),repeating-linear-gradient(180deg,#000 0 9px,transparent 9px 15px);opacity:.5;filter:drop-shadow(0 0 30px rgb(255 160 90/.6));pointer-events:none}
+.next::after{content:"";position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(0deg,rgb(20 5 40/.35),transparent);pointer-events:none}
+.next>*{position:relative;z-index:1}
+.next .k{color:#ffd9b0;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.next h2{font-size:clamp(30px,7.4vw,40px);line-height:1.02;margin:8px 0 10px;color:#fff;text-shadow:0 2px 18px rgb(0 0 0/.25)}
+.next p,.coach .why2{color:rgb(255 255 255/.9)}
+.next .mute{color:rgb(255 255 255/.85)}
+.next .btn{background:#fff;color:#3a1450;box-shadow:0 12px 26px -10px rgb(0 0 0/.45)}
+.next .btn.quiet{background:transparent;color:#fff;box-shadow:none}
+.next .w.on,.next .w:hover{background:rgb(255 255 255/.22)}
+.next .w.ph{text-decoration-color:rgb(255 255 255/.5)}
+.mast{margin:26px 2px 8px;color:var(--mute)}.mast b{color:var(--ink);font-size:18px}
+.bars{height:8px;background:var(--sunk)}.mast+.bars i{background:var(--grad);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.facts{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:4px 16px;box-shadow:var(--sh)}.facts li:first-child{border-top:0}
+.list,.card,.tipbox{border-radius:var(--r);box-shadow:var(--sh);border-color:var(--line)}
+.item{transition:background .15s}
+.num{background:var(--accbg);color:var(--acc)}
+.num.done{background:var(--ok);color:#fff}
+.prog{height:6px;background:var(--sunk)}.prog i{background:var(--grad);transition:width .4s}
+.opt{border-radius:18px;box-shadow:var(--sh);transition:transform .12s,border-color .15s,background .15s}
+.opt:active:not(.fin){transform:scale(.99)}
+.opt b{border-radius:10px;background:var(--accbg);color:var(--acc)}
+.opt.sel{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 22%,transparent)}.opt.sel b{background:var(--grad);color:#fff}
+.why{border-radius:18px;border:1px solid color-mix(in srgb,var(--ok) 25%,transparent)}.why.bad{border-color:color-mix(in srgb,var(--bad) 25%,transparent)}
+.score{font-size:clamp(64px,18vw,96px);line-height:1;margin:8px 0;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rutog{border-radius:999px;box-shadow:var(--sh)}.rutog.on{background:var(--accbg);color:var(--acc);border-color:transparent}
+.rubox{border-radius:var(--r);border:1px solid var(--line);background:var(--paper)}
+.notes li::marker{color:var(--acc)}
+#view>*{animation:rise .35s cubic-bezier(.2,.8,.2,1) both}#view>*:nth-child(2){animation-delay:.03s}#view>*:nth-child(3){animation-delay:.06s}#view>*:nth-child(4){animation-delay:.09s}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#tip{border-radius:12px}
+@media(prefers-reduced-motion:reduce){#view>*{animation:none}}
+
+/* ===== scannable notes ===== */
+.notes{font-size:16.5px;line-height:1.6}
+@media(max-width:600px){.notes{font-size:16.5px!important}}
+.notes p{margin:8px 0}
+.notes>ul,.notes>ol{list-style:none;padding:0;margin:12px 0;display:grid;gap:10px}
+.notes>ul>li,.notes>ol>li{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0;box-shadow:var(--sh)}
+.notes li ul,.notes li ol{padding-left:18px;margin:6px 0 0}.notes li li{margin:4px 0}
+.lt{display:block;font-weight:700;font-size:15px;letter-spacing:.01em;color:var(--acc);margin-bottom:3px;line-height:1.35}
+.notes ul.tl{gap:0;padding-left:26px;position:relative}
+.notes ul.tl::before{content:"";position:absolute;left:8px;top:10px;bottom:22px;width:2px;background:var(--grad);border-radius:2px;opacity:.6}
+.notes ul.tl>li{background:none;border:0;box-shadow:none;border-radius:0;padding:0 0 18px 6px;position:relative}
+.notes ul.tl>li::before{content:"";position:absolute;left:-24px;top:4px;width:14px;height:14px;border-radius:50%;background:var(--grad);box-shadow:0 0 0 4px var(--bg)}
+.notes li.trap,.notes p.trap{background:color-mix(in srgb,var(--warn) 13%,var(--paper))!important;border:1px solid color-mix(in srgb,var(--warn) 35%,transparent)!important;border-left:4px solid var(--warn)!important;border-radius:14px;padding:12px 14px!important;box-shadow:none!important;font-size:15.5px}
+.notes ul.tl>li.trap{margin-left:-26px;margin-top:4px}
+.notes ul.tl>li.trap::before{display:none}
+.trapk{display:block;font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--warn);margin-bottom:2px}
+.notes .warn{display:none}
+.notes table{font-size:14.5px;border-radius:12px;overflow:hidden}
+
+/* Management adaptation: retain the Marketing design; keep exam navigation tucked away. */
+@media(max-width:480px){main{padding-left:14px;padding-right:14px}.top .in{padding-left:14px;padding-right:14px}.opt{min-height:54px}.actions{padding-bottom:env(safe-area-inset-bottom)}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+<button class="back nw" id="backb" data-act="home" hidden>← Coach</button>
+<span class="brand" id="brand">Management exam prep</span>
+<button class="themeb nw" id="themeb" data-act="theme" aria-label="Theme"></button>
+</div></header>
+<main><div id="view" aria-live="polite"></div></main>
+<div id="tip" role="tooltip"></div>
+<div id="modal"></div>
+<script src="./management-data.js"></script>
+<script>
+{
+const {Q,K,KRU,DICT,PHR,CARDS}=window.MG_DATA;
+const TR='TR';
+const LET="abcdef";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const byId={};Q.forEach(q=>byId[q.id]=q);
+const TOPIC={"L1":"Lecture 1","L2":"Lecture 2","L3":"Lecture 3","L4":"Lecture 4","L5":"Lecture 5","L6":"Lecture 6","L7":"Lecture 7","L8":"Lecture 8","L9":"Lecture 9","L10":"Lecture 10","L11":"Lecture 11","L12":"Lecture 12"};
+const TNAME={"L1":"History of Management","L2":"Managers","L3":"The Management Environment","L4":"Integrative Managerial Issues","L5":"Decision Making","L6":"Planning","L7":"Organizational Structure","L8":"Motivation","L9":"Controlling","L10":"Communication","L11":"Conflict Management","L12":"Leadership"};
+const src=s=>s.replace("РК","RK").replace("Тест","Test").replace(" (= Тест 7)"," (= Test 7)").replace(" ч.2"," part 2");
+const num=s=>parseInt(s.replace(/\D+/,""))||0;
+const TESTS=[...new Set(Q.map(q=>q.s))].map(s=>{const ids=Q.filter(q=>q.s===s).map(q=>q.id),rk=s.startsWith("RK")||s.startsWith("Exam");return{key:s,ids,rk,name:rk?src(s):src(s).replace(" (= Test 7)",""),min:rk?30:10}}).sort((a,b)=>(b.rk-a.rk)||(num(a.key)-num(b.key))||a.key.localeCompare(b.key));
+// questions of a lecture page: by the notes section each question links to
+const lecQs=lid=>Q.filter(q=>q.ln&&q.ln[0]===lid).map(q=>q.id);
+const shuffle=a=>{for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+const PIN=/^(none|all) (of the above|answers are (correct|incorrect))\.?$|^everything is correct\.?$/i;let PERM={};
+function mkPerm(ids){PERM={};ids.forEach(id=>{const o=byId[id].o,ix=o.map((_,n)=>n);PERM[id]=shuffle(ix.filter(n=>!PIN.test(o[n]))).concat(ix.filter(n=>PIN.test(o[n])))})}
+const P=id=>PERM[id]||byId[id].o.map((_,n)=>n),L=(id,orig)=>LET[P(id).indexOf(orig)];
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let ST=ls.get("mg6-stats",{}),BEST=ls.get("mg6-best",{}),RD=ls.get("mg6-read",{}),TH=ls.get("mg6-theme","auto"),HINT=ls.get("mg6-hint",1),HIST=ls.get("mg6-hist",[]),RUN=ls.get("mg6-run",null),RU=ls.get("mg6-ru",0),TRD=ls.get("mg6-tread",{}),FOCUS=null,WEXP=null,HV=null,CO=ls.get("mg6-coach",{since:0}),TM=ls.get("mg6-time",{read:0,test:0,day:{},top:{}}),lastAct=Date.now();
+const save=()=>{ls.set("mg6-stats",ST);ls.set("mg6-best",BEST);ls.set("mg6-read",RD);ls.set("mg6-tread",TRD)};
+const st=id=>ST[id]||{n:0,c:0,w:0,s:0};
+const isMiss=id=>{const s=st(id);return s.w>0&&s.s<2};
+const okAns=(q,n)=>n===q.a||(q.acc||[]).includes(n),isRight=(q,m)=>m===q.a||(q.acc||[]).includes(m);
+const missIds=()=>Q.filter(q=>isMiss(q.id)).map(q=>q.id);
+function record(id,ok){const s={...st(id)};s.n++;s.la=Date.now();if(ok){s.c++;s.s++}else{s.w++;s.s=0;s.t=Date.now()}ST[id]=s;save()}
+
+if(!Object.keys(ST).length){const old=ls.get("management-trainer-v1",null);if(old){for(const q of Q){if(old.mastered?.[q.id])ST[q.id]={n:1,c:1,w:0,s:1,la:Date.now()};else if(old.mistakes?.[q.id])ST[q.id]={n:1,c:0,w:1,s:0,t:Date.now(),la:Date.now()}}save()}}
+/* state */
+let view="home",RL=null,RK=0,R=null,E=null,tick=null;
+const THEMES=[["auto","Theme: auto"],["light","Theme: light"],["dark","Theme: dark"]];
+function applyTheme(){if(TH==="auto")document.documentElement.removeAttribute("data-theme");else document.documentElement.dataset.theme=TH;$("themeb").textContent=THEMES.find(t=>t[0]===TH)[1]}
+function setHash(h){if(location.hash!==h)history.replaceState(null,"",h)}
+function saveRun(){if(R&&R.i<R.deck.length||E&&!E.done){RUN={R:R&&!E?R:null,E:E&&!E.done?E:null,PERM,at:Date.now()};ls.set("mg6-run",RUN)}}
+function clearRun(){RUN=null;ls.set("mg6-run",null)}
+function addHist(title,ids,res){HIST.unshift({d:Date.now(),title,ids,res});HIST=HIST.slice(0,30);ls.set("mg6-hist",HIST);clearRun()}
+const fmtD=t=>{const d=new Date(t);return d.toLocaleDateString("en-GB",{day:"numeric",month:"short"})+", "+d.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})};
+function weakNow(){const by={};Q.forEach(q=>{const s=st(q.id);if(!s.n)return;const t=q.t;by[t]=by[t]||{n:0,w:0,ids:[],sec:{}};by[t].n++;if(isMiss(q.id)){by[t].w++;by[t].ids.push(q.id);if(q.ln){const k=q.ln.join("/");by[t].sec[k]=(by[t].sec[k]||0)+1}}});return Object.entries(by).filter(x=>x[1].w).sort((a,b)=>b[1].w-a[1].w||b[1].w/b[1].n-a[1].w/a[1].n)}
+function render(){hideTip();if(view==="quiz")saveRun();applyTheme();$("backb").hidden=view==="home";if(view==="home")HV=null;$("brand").textContent=view==="home"?"Management exam prep":"";
+ ({home,read,quiz,hist,more,stats,cards,cardRead})[view]();structure($("view"));wrapWords($("view"));wrapWords($("modal"))}
+function show(v){view=v;render();scrollTo(0,0)}
+
+/* plan */
+const readDone=l=>(RD[l.id]||0)>=l.parts.length;
+const quizKey=l=>"lec:"+l.id;
+function lecStatus(l){const n=lecQs(l.id).length,b=BEST[quizKey(l)],r=RD[l.id]||0;
+ const parts=[readDone(l)?"Read":r?`Read ${r} of ${l.parts.length} topics`:`${l.parts.length} topics`];if(n)parts.push(b!==undefined?`Quiz ${b}/${n}`:`Quiz: ${n} questions`);return parts.join(" · ")}
+const lecDone=l=>readDone(l)&&(!lecQs(l.id).length||BEST[quizKey(l)]!==undefined);
+const qsFor=key=>Q.filter(q=>q.ln&&q.ln.join("/")===key).map(q=>q.id);
+const chkIds=key=>{const all=qsFor(key),w=all.filter(id=>{const s=st(id);return s.n&&isMiss(id)});return w.length?w:all};
+const partOf=key=>{const [l,i]=key.split("/"),lc=K.find(z=>z.id===l);return{l:lc,i:+i,p:lc.parts[+i]}};
+const ruTog=()=>`<button class="rutog nw ${RU?"on":""}" data-act="ru">${RU?"Hide Russian help":"Russian help"}</button>`;
+function markRead(key){const {l,i}=partOf(key);if((RD[l.id]||0)<i+1)RD[l.id]=i+1;TRD[key]=Date.now();save()}
+// weak topics: notes sections with questions you currently get wrong
+function weakTopics(){const by={};Q.forEach(q=>{const s=st(q.id);if(!q.ln||!s.n||!isMiss(q.id))return;const k=q.ln.join("/");by[k]=by[k]||{w:0,t:0};by[k].w++;by[k].t=Math.max(by[k].t,s.t||0)});
+ const ord=k=>{const [l,i]=k.split("/");return K.findIndex(z=>z.id===l)*100+ +i};
+ return Object.entries(by).sort((a,b)=>b[1].w-a[1].w||ord(a[0])-ord(b[0])).map(([key,v])=>({key,w:v.w,read:(TRD[key]||0)>v.t}))}
+function nextStep(){const wt=weakTopics();if(wt.length)return{kind:"weak",x:wt[0],more:wt.length-1};for(const l of K){if(!readDone(l))return{kind:"read",l,label:(RD[l.id]?"Continue reading":"Read")};const n=lecQs(l.id).length;if(n&&BEST[quizKey(l)]===undefined)return{kind:"quiz",l,label:"Answer the quiz"}}
+ const rk=TESTS.filter(t=>t.rk).find(t=>BEST[t.key]===undefined);if(rk)return{kind:"test",t:rk};return{kind:"all"}}
+function more(){
+ const ns=nextStep(),m=missIds().length;
+ let nx;
+ if(ns.kind==="weak"){const x=ns.x,{l,i,p}=partOf(x.key),n=qsFor(x.key).length;nx=`<p class="k">Your weakest topic now</p><h2>${esc(p.h)}</h2><p class="mute">${esc(l.id==="TR"?"Common traps":l.title)} · you got ${x.w} question${x.w===1?"":"s"} wrong here. ${x.read?`You have read it. Now check yourself with ${n} practice question${n===1?"":"s"}.`:`Read it, tap “I've read it”, then check yourself with ${n} real question${n===1?"":"s"}.`}${ns.more?` After this: ${ns.more} more weak topic${ns.more===1?"":"s"}.`:""}</p><div class="actions" style="margin-top:14px">${x.read?`<button class="btn" data-chk="${x.key}">Check yourself: ${n} question${n===1?"":"s"}</button><button class="btn quiet" data-focus="${x.key}">Read it again</button>`:`<button class="btn" data-focus="${x.key}">Read this topic</button>`}</div>`}
+ else if(ns.kind==="read"||ns.kind==="quiz"){const l=ns.l;nx=`<p class="k">Next step</p><h2>${esc(l.title)}: ${esc(l.name)}</h2><p class="mute">${ns.kind==="read"?(RD[l.id]?`Continue from topic ${Math.min(RD[l.id]+1,l.parts.length)} of ${l.parts.length}`:`${l.parts.length} short topics, then ${lecQs(l.id).length?"a quiz with practice questions":"the next lecture"}`):`${lecQs(l.id).length} real test questions on this lecture`}</p><button class="btn" data-${ns.kind==="read"?"readl":"quizl"}="${l.id}">${ns.label}</button>`}
+ else if(ns.kind==="test")nx=`<p class="k">Next step</p><h2>${esc(ns.t.name)}</h2><p class="mute">All lectures are done. Now the practice set: ${ns.t.ids.length} questions.</p><button class="btn" data-test="${esc(ns.t.key)}">Start ${esc(ns.t.name)}</button>`;
+ else nx=`<p class="k">Next step</p><h2>All ${Q.length} questions</h2><p class="mute">You have been through everything. Mix all questions and see your weak lectures.</p><button class="btn" data-act="all">Start</button>`;
+ if(RUN&&(RUN.R||RUN.E)){const x=RUN.R||RUN.E,done=RUN.R?RUN.R.res.filter(v=>v!==undefined).length:RUN.E.ans.filter(v=>v!==undefined).length;nx=`<p class="k">Unfinished test</p><h2>${esc(x.title)}</h2><p class="mute">${done} of ${x.deck.length} answered${RUN.R?`, ${RUN.R.res.filter(v=>v).length} correct`:""}. Continue from where you stopped.</p><button class="btn" data-act="resume">Continue the test</button>`}
+ const wk=weakNow();
+ const weak=wk.length?`<p class="label">Your weak lectures</p><p class="mute small" style="margin:-4px 0 10px">From every answer you have given. A mistake leaves the review queue after two correct answers in a row.</p><div class="list">${wk.map(([t,v],k)=>`<button class="item" data-wexp="${t}"><span class="num" style="background:var(--badbg);color:var(--bad)">${v.w}</span><span class="tx"><b>${TOPIC[t]} · ${TNAME[t]}</b><span>${v.w} wrong of ${v.n} answered</span><div class="bars"><i style="width:${Math.round(v.w/v.n*100)}%"></i></div></span><span class="go">${WEXP===t?"⌄":"›"}</span></button>
+ <div class="sub ${WEXP===t?"open":""}">${Object.entries(v.sec).sort((a,b)=>b[1]-a[1]).map(([sk,c])=>{const [l,i]=sk.split("/"),lc=K.find(z=>z.id===l);return`<button class="item" data-readat="${sk}" style="padding-left:62px"><span class="tx"><b>${esc(lc.parts[+i].h)}</b><span>Read this topic · ${c} wrong</span></span><span class="go">›</span></button>`}).join("")}<button class="item" data-redo="${v.ids.join(",")}" style="padding-left:62px"><span class="tx"><b style="color:var(--acc)">Practice these ${v.w} questions</b></span><span class="go">›</span></button></div>`).join("")}</div>`:"";
+ const hist=HIST.length?`<p class="label">History</p><div class="list">${HIST.slice(0,6).map((h,i)=>{const ok=h.res.filter(x=>x).length;return`<button class="item" data-hist="${i}"><span class="num">${Math.round(ok/h.ids.length*100)}%</span><span class="tx"><b>${esc(h.title)}: ${ok} / ${h.ids.length}</b><span>${fmtD(h.d)}</span></span><span class="go">›</span></button>`}).join("")}</div>`:"";
+ $("view").innerHTML=`<h1>Everything else</h1><p class="welcome">Lectures, tests, history and your time. The coach on the main screen is enough; use this only if you want to choose yourself.</p>
+ <div class="list"><button class="item" data-act="stats"><span class="num">⏲</span><span class="tx"><b>Your time and progress</b><span>Reading vs tests, by day and by topic</span></span><span class="go">›</span></button></div>
+ ${m?`<p class="label">Mistakes</p><div class="list"><button class="item" data-act="mstart"><span class="num" style="background:var(--badbg);color:var(--bad)">${m}</span><span class="tx"><b>Fix your mistakes</b><span>Questions you answered wrong. Each leaves after 2 correct answers in a row.</span></span><span class="go">›</span></button></div>`:""}
+ ${weak}${hist}
+ <p class="label">Lectures</p><div class="list">${K.map((l,i)=>{const d=lecDone(l),h=!d&&(RD[l.id]||BEST[quizKey(l)]!==undefined),now=(ns.l&&ns.l.id===l.id)||(ns.x&&ns.x.key.split("/")[0]===l.id);return`<button class="item ${now?"now":""}" data-lec="${l.id}"><span class="num ${d?"done":h?"half":""}">${d?"✓":l.id==="TR"?"!":i+1}</span><span class="tx"><b>${esc(l.id==="TR"?"Common traps":l.title+". "+l.name)}</b><span>${lecStatus(l)}</span></span><span class="go">›</span></button>`}).join("")}</div>
+ <p class="label">Study cards</p><div class="list"><button class="item" data-act="cards"><span class="num">38</span><span class="tx"><b>Exam guide and uncertain answers</b><span>Recall first, reveal the study answer</span></span><span class="go">›</span></button></div><p class="label">Final practice</p><div class="list">
+ ${TESTS.filter(t=>t.rk).map(t=>`<button class="item" data-test="${esc(t.key)}"><span class="num">${esc(t.name.slice(-1))}</span><span class="tx"><b>${esc(t.name)}: full midterm</b><span>${t.ids.length} questions${BEST[t.key]!==undefined?` · best ${BEST[t.key]}/${t.ids.length}`:""}</span></span><span class="go">›</span></button>`).join("")}
+ <button class="item" data-act="all"><span class="num">∑</span><span class="tx"><b>All ${Q.length} questions</b><span>Shows your weakest lectures at the end${BEST.ALL!==undefined?` · best ${BEST.ALL}/${Q.length}`:""}</span></span><span class="go">›</span></button>
+ <button class="item" data-act="mix"><span class="num">⏱</span><span class="tx"><b>Exam simulation</b><span>30 graded Moodle questions, 60 minutes, answers at the end</span></span><span class="go">›</span></button>
+ <button class="item" data-act="weekly"><span class="num">≡</span><span class="tx"><b>Weekly tests</b><span>${TESTS.filter(t=>!t.rk).length} short Moodle test sets</span></span><span class="go" id="wkgo">${WK?"⌄":"›"}</span></button>
+ <div class="sub ${WK?"open":""}">${TESTS.filter(t=>!t.rk).map(t=>`<button class="item" data-test="${esc(t.key)}" style="padding-left:62px"><span class="tx"><b>${esc(t.name)}</b><span>${t.ids.length} questions${BEST[t.key]!==undefined?` · best ${BEST[t.key]}/${t.ids.length}`:""}</span></span><span class="go">›</span></button>`).join("")}</div>
+ </div>
+ <details class="foot"><summary>About the questions</summary><p>59 graded questions from Moodle Test 1–12; 39 reconstructed practice questions from the English RK1 and Russian exam. 38 additional study cards have no verified multiple-choice key. The Russian exam wording was reconstructed and translated; reconstructed items are labeled. Notes are compact bilingual study summaries based on the provided lectures and question bank. Full Russian questions and key-term hints are available; not every answer option has a full sentence translation. Progress stays in this browser.</p></details>`;
+ setHash("#more");
 }
-function setupView(mode){goTop();app.innerHTML='<section class="setup">'+pageHead("Выбрать тему")+'<article class="card"><div class="seg" aria-label="Режим"><button id="modePractice" aria-pressed="'+(mode==="practice")+'">Тест</button><button id="modeCards" aria-pressed="'+(mode==="cards")+'">Карточки</button></div><label class="field">Источник / тема<select id="scope">'+groupOptions()+'</select></label><label class="field">Количество<select id="limit"><option value="10">10 вопросов</option><option value="20">20 вопросов</option><option value="30">30 вопросов</option><option value="all">Все вопросы</option></select></label><button class="btn primary" id="startSetup">Начать →</button></article></section>';
-document.getElementById("back").onclick=home;const sel=document.getElementById("scope"),len=document.getElementById("limit");sel.value=scope==="mistakes"?"all":scope;len.value=limit;sel.onchange=()=>scope=sel.value;len.onchange=()=>limit=len.value;document.getElementById("modePractice").onclick=()=>setupView("practice");document.getElementById("modeCards").onclick=()=>setupView("cards");document.getElementById("startSetup").onclick=()=>start(mode,filtered(),limit)
-}
-function examView(){goTop();app.innerHTML=pageHead("Пробная сессия")+'<article class="card quick"><div class="eyebrow">MISSION 02</div><h2>30 вопросов · 60 минут</h2><p class="muted">Ответы и результат появятся после сдачи. Только проверенные вопросы AlmaU.</p><button class="btn primary full" id="beginExam">Начать экзамен →</button><details class="fold"><summary>О формате</summary><div><p>Это учебная симуляция. Число вопросов реального экзамена не подтверждено. Таймер взят из настроек экзамена в PDF.</p></div></details></article>';
-document.getElementById("back").onclick=home;document.getElementById("beginExam").onclick=()=>start("exam",B.filter(verified),30)
-}
-function progressView(){goTop();const mist=B.filter(q=>store.mistakes[q.id]),mastered=B.filter(q=>scored(q)&&store.mastered[q.id]).length;app.innerHTML=pageHead("Мой прогресс")+'<div class="progress-grid">'+[[mastered,"Изучено"],[store.answers?Math.round(store.correct/store.answers*100)+"%":"—","Точность"],[store.attempts,"Попытки"],[mist.length,"Ошибки"]].map(x=>'<div class="card"><div class="num">'+x[0]+'</div><div class="small muted">'+x[1]+'</div></div>').join("")+'</div><article class="card"><h2>Работа над ошибками</h2><p class="muted">'+(mist.length?"Повтори вопросы, в которых ошибался.":"Ошибок пока нет.")+'</p><button id="mistakes" class="btn primary full" '+(!mist.length?"disabled":"")+'>Повторить ошибки</button></article><details class="fold"><summary>Настройки прогресса</summary><div><p>Прогресс хранится только в этом браузере. Сайт не отправляет ответы.</p><button class="btn progress-reset" id="reset">Сбросить прогресс</button></div></details>';document.getElementById("back").onclick=home;document.getElementById("mistakes").onclick=()=>start("practice",mist,"all");document.getElementById("reset").onclick=()=>{if(confirm("Удалить сохранённый прогресс по менеджменту?")){store={attempts:0,correct:0,answers:0,mastered:{},mistakes:{}};save();progressView()}}
-}
-function start(mode,pool,n){clearTimer();if(!pool.length){alert("Нет вопросов в выбранном наборе.");return}const qs=shuffle(pool).slice(0,n==="all"?pool.length:Number(n)).map(q=>({...q,order:shuffle(q.o.map((_,i)=>i))}));session={mode,qs,index:0,answers:{},revealed:{},recorded:{},deadline:mode==="exam"?Date.now()+3600000:null};window.scrollTo(0,0);render();if(mode==="exam")timer=setInterval(tick,500)}
-function tick(){if(!session||session.mode!=="exam")return;const left=Math.max(0,Math.ceil((session.deadline-Date.now())/1000));const t=document.getElementById("timer");if(t)t.textContent=Math.floor(left/60)+":"+String(left%60).padStart(2,"0");if(left<=0)finish()}
-function record(q,choice){if(!scored(q)||session.recorded[q.id]||choice===undefined)return;session.recorded[q.id]=true;store.answers++;if(choice===q.a){store.correct++;store.mastered[q.id]=true;delete store.mistakes[q.id]}else{store.mistakes[q.id]=true;delete store.mastered[q.id]}save()}
-function exit(){if(confirm("Выйти из текущей тренировки? Незавершённый результат не будет добавлен в историю."))home()}
+let WK=false;
+/* make notes scannable: lead terms, timelines, trap callouts, split long ";" lists */
+function structure(root){root.querySelectorAll(".notes").forEach(n=>{
+ n.querySelectorAll("p").forEach(p=>{const parts=p.innerHTML.split(/;\s+/);if(parts.length>=3&&!p.closest("li,td")){const ul=document.createElement("ul");ul.innerHTML=parts.map(x=>`<li>${x.replace(/[.;]\s*$/,"").replace(/^([a-z])/,c=>c.toUpperCase())}</li>`).join("");p.replaceWith(ul)}});
+ n.querySelectorAll("li,p").forEach(li=>{
+  if(li.querySelector(":scope>.warn")){li.classList.add("trap");const w=li.querySelector(":scope>.warn");w.insertAdjacentHTML("afterend",'<span class="trapk nw">Exam trap</span>');li.innerHTML=li.innerHTML.replace(/(<span class="trapk nw">Exam trap<\/span>)\s*(Weekly test question|Test question|Trap)\s*:?\s*/i,"$1");return}
+  if(li.tagName!=="LI")return;const f=li.firstChild;if(!f||f.nodeName!=="B")return;const tx=f.textContent.trim();
+  const nx=f.nextSibling,after=nx&&nx.nodeType===3?nx.data:"";
+  if(/:$/.test(tx)||/^\s*[—–:-]/.test(after)){const s=document.createElement("span");s.className="lt";s.innerHTML=f.innerHTML.replace(/:\s*$/,"");f.replaceWith(s);if(nx&&nx.nodeType===3)nx.data=nx.data.replace(/^\s*[—–:-]?\s*/,"").replace(/^[a-z]/,c=>c.toUpperCase())}});
+ n.querySelectorAll("ul,ol").forEach(ul=>{const lis=[...ul.children].filter(x=>!x.classList.contains("trap")),leads=lis.map(x=>x.querySelector(":scope>.lt")).filter(Boolean);
+  if(lis.length>=3&&leads.length===lis.length&&leads.filter(l=>/^(\d|stage|step|first|second|third|fourth|level|phase)|\d{4}|\d(st|nd|rd|th)\b/i.test(l.textContent)).length>=3)ul.classList.add("tl")})})}
 
-function sourceNote(q){return '<details class="fold"><summary>Источник ответа</summary><div><p>'+e(q.note)+'</p></div></details>'}
-function render(){const s=session;if(!s)return;const q=s.qs[s.index],exam=s.mode==="exam",flash=s.mode==="cards"||!scored(q),choice=s.answers[q.id],reveal=!!s.revealed[q.id],done=choice!==undefined,last=s.index===s.qs.length-1;
-let body='<section class="quiz active-quiz"><div class="quiz-head"><button class="btn icon-btn" id="leave" aria-label="Выйти">×</button><div class="quiz-progress"><strong>'+(s.index+1)+' / '+s.qs.length+'</strong><div class="bar" role="progressbar" aria-label="Номер вопроса" aria-valuemin="0" aria-valuemax="'+s.qs.length+'" aria-valuenow="'+(s.index+1)+'"><div style="width:'+((s.index+1)/s.qs.length*100)+'%"></div></div></div>'+(exam?'<span id="timer" class="timer">60:00</span>':'')+'</div><div class="quiz-meta"><span>'+e(label(q.group))+'</span><span class="source-chip '+(verified(q)?"verified":"")+'">'+(verified(q)?"Проверено":flash?"Карточка":"Учебный ключ")+'</span></div><article class="quiz-question"><div class="question">'+e(q.q)+'</div>';
-if(flash){if(reveal)body+='<div class="flash-answer"><strong>'+e(answer(q))+'</strong>'+sourceNote(q)+'</div>'}
-else{body+='<div class="options">'+q.order.map((v,j)=>{let cl="option";if(exam&&choice===v)cl+=" selected";if(!exam&&done){if(v===q.a)cl+=" correct";else if(v===choice)cl+=" wrong"}return '<button class="'+cl+'" data-choice="'+v+'" '+(exam?'aria-pressed="'+(choice===v)+'"':(!exam&&done?"disabled":""))+'><span class="letter">'+String.fromCharCode(65+j)+'</span><span>'+e(q.o[v])+'</span></button>'}).join("")+'</div>';
-if(!exam&&done)body+='<div class="feedback '+(choice===q.a?"":"bad")+'" role="status"><strong>'+(choice===q.a?"✓ Верно!":"✕ Неверно. Правильный ответ выделен.")+'</strong>'+sourceNote(q)+'</div>';}
-body+='</article>';
-if(exam)body+='<details class="fold exam-map"><summary>Все вопросы · '+Object.keys(s.answers).length+'/'+s.qs.length+' отвечено</summary><div><div class="jump">'+s.qs.map((x,i)=>'<button data-jump="'+i+'" class="'+(s.index===i?"active ":"")+(s.answers[x.id]!==undefined?"done":"")+'" aria-label="Вопрос '+(i+1)+'">'+(i+1)+'</button>').join("")+'</div><button class="btn" id="end">Сдать экзамен</button></div></details>';
-const revealAction=flash&&!reveal,skip=!exam&&!flash&&!done;
-body+='<div class="quiz-dock"><div class="dock-inner"><button class="btn icon-btn" id="prev" aria-label="Предыдущий вопрос" '+(s.index===0?"disabled":"")+'>‹</button><button class="btn '+(skip?"skip":"primary")+'" id="next">'+(revealAction?"Показать ответ":last?(exam?"Сдать экзамен":skip?"Завершить":"Завершить"):(skip?"Пропустить →":"Далее →"))+'</button></div></div></section>';
-app.innerHTML=body;document.getElementById("leave").onclick=exit;
-document.querySelectorAll("[data-choice]").forEach(btn=>btn.onclick=()=>{s.answers[q.id]=Number(btn.dataset.choice);if(!exam)record(q,s.answers[q.id]);render();if(!exam){const feedback=document.querySelector?.(".feedback");if(feedback&&feedback.getBoundingClientRect().bottom>window.innerHeight-85)window.scrollBy(0,feedback.getBoundingClientRect().bottom-window.innerHeight+100)}});
-document.getElementById("prev").onclick=()=>{s.index--;goTop();render()};
-document.getElementById("next").onclick=()=>{if(revealAction){s.revealed[q.id]=true;render();return}if(last){if(exam&&!confirm("Сдать экзамен?"))return;finish()}else{s.index++;goTop();render()}};
-document.querySelectorAll("[data-jump]").forEach(btn=>btn.onclick=()=>{s.index=Number(btn.dataset.jump);goTop();render()});
-const end=document.getElementById("end");if(end)end.onclick=()=>{if(confirm("Сдать пробный экзамен?"))finish()};if(exam)tick()
-}
+/* ---------- coach: one action at a time ---------- */
+let EXD=ls.get("mg6-exam",null);const examAt=()=>EXD?new Date(EXD).getTime():NaN;
+const fmtX=ms=>new Date(ms).toLocaleString("en-GB",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+const mins=ms=>{const m=Math.round(ms/60000);return m<60?m+" min":Math.floor(m/60)+" h "+String(m%60).padStart(2,"0")+" min"};
+const today=()=>new Date().toLocaleDateString("en-CA");
+const mastered=()=>Q.filter(q=>{const s=st(q.id);return s.n&&s.s>0}).length;
+function coachStep(){
+ if(RUN&&(RUN.R||RUN.E))return{kind:"resume"};
+ const un=Q.filter(q=>!st(q.id).n).map(q=>q.id);
+ if(un.length)return{kind:"diag",ids:un,first:un.length===Q.length};
+ const wt=weakTopics(),pool=Q.filter(q=>{const s=st(q.id);return s.s>0}).sort((a,b)=>(st(a.id).la||0)-(st(b.id).la||0)).map(q=>q.id);
+ if(CO.since>=5&&pool.length>=5)return{kind:"mixed",ids:pool.slice(0,5),left:wt.length};
+ if(wt.length){const x=wt[0],n=chkIds(x.key).length;return{kind:x.read?"check":"read",x,n,left:wt.length,again:!x.read&&!!TRD[x.key]}}
+ if(BEST.ALL===Q.length&&CO.final)return{kind:"done"};
+ return{kind:"final"}}
+function home(){
+ const c=coachStep(),mm=mastered(),left=examAt()-Date.now(),td=TM.day[today()]||{read:0,test:0};
+ let h,why,btn;
+ if(c.kind==="resume"){const x=RUN.R||RUN.E,done=RUN.R?RUN.R.res.filter(v=>v!==undefined).length:RUN.E.ans.filter(v=>v!==undefined).length;h=`Finish: ${esc(x.title)}`;why=`You stopped at ${done} of ${x.deck.length}. Let's finish it first.`;btn=`<button class="btn" data-act="resume">Continue</button>`}
+ else if(c.kind==="diag"){h=c.first?"Step 1: find your weak spots":"Finish the diagnostic";why=c.first?`Answer all ${Q.length} questions once. Don't worry about mistakes: they show me what to teach you.`:`${c.ids.length} question${c.ids.length===1?"":"s"} you have never answered. After them I'll know all your weak spots.`;btn=`<button class="btn" data-act="cdiag">Start: ${c.ids.length} questions</button>`}
+ else if(c.kind==="read"||c.kind==="check"){const {l,p}=partOf(c.x.key),words=p.b.replace(/<[^>]+>/g," ").split(/\s+/).length,rm=Math.max(1,Math.round(words/130));
+  h=`${c.kind==="read"?(c.again?"Read again":"Read"):"Test yourself"}: ${esc(p.h)}`;
+  why=c.kind==="read"?(c.again?`You still missed ${c.x.w} here. Read it once more, slowly; the answer is in this text. About ${rm} min.`:`This is your weakest topic now: ${c.x.w} wrong answer${c.x.w===1?"":"s"} (${esc(l.id==="TR"?"Common traps":l.title)}). Read it, about ${rm} min, then I'll test you.`):`You've read it. Now only the ${c.n} question${c.n===1?"":"s"} you got wrong here. Get ${c.n===1?"it":"them"} right and the topic is done.`;
+  btn=c.kind==="read"?`<div class="actions" style="margin-top:0"><button class="btn" data-focus="${c.x.key}">Read the topic</button><button class="btn quiet" data-chk="${c.x.key}">I know it · test me now (${c.n})</button></div>`:`<button class="btn" data-chk="${c.x.key}">Start: ${c.n} question${c.n===1?"":"s"}</button>`}
+ else if(c.kind==="mixed"){h="Quick review";why=`A 1-minute check so older topics don't fade: ${c.ids.length} questions you already got right.`;btn=`<button class="btn" data-act="cmixed">Start: ${c.ids.length} questions</button>`}
+ else if(c.kind==="final"){h=`Final check: all ${Q.length} questions`;why=`No weak topics left. Now prove it on everything. Goal: ${Q.length} of ${Q.length}.`;btn=`<button class="btn" data-act="cfinal">Start the final check</button>`}
+ else{h="100%. You're ready.";why=`You answered all ${Q.length} questions right. Sleep well. If you want, do one exam simulation: 30 questions, 60 minutes.`;btn=`<button class="btn" data-act="mix">Exam simulation</button>`}
+ const wt=weakTopics().length,hl=left/3600000,studyH=Math.max(0,hl-(hl>12?9.5:1.5));
+ const pace=left>0&&wt?`<li>About ${Math.max(1,Math.ceil(wt/Math.max(1,studyH)))} weak topic${wt===1?"":"s"} per hour keeps you on track (${wt} left, about ${Math.round(studyH)} study hours left after sleep and the road).</li>`:"";
+ $("view").innerHTML=`<div class="next coach"><p class="k">Your coach · what to do now</p><h2>${h}</h2><p class="why2">${why}</p>${btn}</div>
+ <p class="mast"><span>Mastered</span><span><b>${mm}</b> of ${Q.length} · ${Math.round(mm/Q.length*100)}%</span></p><div class="bars"><i style="width:${mm/Q.length*100}%"></i></div>
+ <ul class="facts"><li>${left>0?`Exam in <b>${mins(left)}</b> (${fmtX(examAt())}).`:`${EXD?`Exam time: ${fmtX(examAt())}.`:"Exam date not set."}`} <button data-act="stats" class="nw" style="border:0;background:none;color:var(--acc);padding:0;cursor:pointer;text-decoration:underline;font-size:inherit">Change</button></li>${pace}<li>Today: ${mins(td.read)} reading, ${mins(td.test)} on tests.</li></ul>
+ <button class="btn quiet morebtn" data-act="more">More: lectures, tests, history</button>`;
+ setHash("#plan")}
+function stats(){const days=Object.entries(TM.day).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,7),tops=Object.entries(TM.top).sort((a,b)=>b[1]-a[1]).slice(0,10);
+ $("view").innerHTML=`<h1>Your time and exam</h1><p class="mute">Counted only while you are active on a topic or a test.</p>
+ <p class="label">Exam date and time</p><p class="nw"><input type="datetime-local" id="exd" value="${EXD?new Date(examAt()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,16):""}" style="font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)"></p>
+ <p class="label">Total</p><table class="st"><tr><td>Reading</td><td>${mins(TM.read)}</td></tr><tr><td>Tests</td><td>${mins(TM.test)}</td></tr><tr><td>Mastered questions</td><td>${mastered()} of ${Q.length}</td></tr></table>
+ ${days.length?`<p class="label">By day</p><table class="st">${days.map(([d,v])=>`<tr><td>${d}</td><td>${mins(v.read)} reading · ${mins(v.test)} tests</td></tr>`).join("")}</table>`:""}
+ ${tops.length?`<p class="label">Reading time by topic</p><table class="st">${tops.map(([k,v])=>{try{return`<tr><td>${esc(partOf(k).p.h)}</td><td>${mins(v)}</td></tr>`}catch(e){return""}}).join("")}</table>`:""}`;setHash("#stats")}
+["pointerdown","keydown","scroll"].forEach(ev=>addEventListener(ev,()=>{lastAct=Date.now()},{passive:true}));
+setInterval(()=>{if(document.visibilityState!=="visible"||Date.now()-lastAct>120000||(view!=="read"&&view!=="quiz"))return;if(view==="quiz"&&(E?E.done:R&&R.i>=R.deck.length))return;
+ const md=view==="read"?"read":"test",d=today();TM[md]+=5000;TM.day[d]=TM.day[d]||{read:0,test:0};TM.day[d][md]+=5000;if(md==="read"&&RL){const k=RL+"/"+RK;TM.top[k]=(TM.top[k]||0)+5000}ls.set("mg6-time",TM)},5000);
 
-function finish(){clearTimer();const s=session;if(!s)return;const evaluated=s.mode==="cards"?[]:s.qs.filter(scored);if(s.mode==="exam")evaluated.forEach(q=>{if(s.answers[q.id]===undefined){store.mistakes[q.id]=true;delete store.mastered[q.id]}else record(q,s.answers[q.id])});
-const right=evaluated.filter(q=>s.answers[q.id]===q.a).length,wrong=evaluated.filter(q=>s.answers[q.id]!==undefined&&s.answers[q.id]!==q.a).length,unanswered=evaluated.length-right-wrong,miss=evaluated.filter(q=>s.answers[q.id]!==q.a);store.attempts++;save();
-const review=q=>{const v=s.answers[q.id],ok=v===q.a;return '<div class="review"><span class="pill">'+e(label(q.group))+'</span><strong>'+e(q.q)+'</strong>'+(scored(q)&&s.mode!=="cards"?'<p class="'+(ok?"goodText":"badText")+'">'+(v===undefined?"Пропущено":"Ваш ответ: "+e(q.o[v]))+'</p>':'')+'<p><b>Ответ: </b>'+e(answer(q))+'</p><p class="small muted">'+e(q.note)+'</p></div>'};
-const other=s.qs.filter(q=>!miss.includes(q));
-app.innerHTML='<section class="quiz"><div class="result-hero"><div class="eyebrow mission-result">Mission complete</div><h1>'+(evaluated.length?Math.round(right/evaluated.length*100)+"%":Object.keys(s.revealed).length+"/"+s.qs.length)+'</h1><p class="muted">'+(evaluated.length?"Правильно "+right+" из "+evaluated.length+" · ошибок "+wrong+" · пропущено "+unanswered:"Карточек открыто")+'</p></div><div class="result-primary"><button class="btn primary full" id="resultAction">'+(miss.length?"Повторить ошибки ("+miss.length+")":"Повторить набор")+'</button></div><button class="btn result-home" id="home">На главную</button>'+(miss.length?'<details class="fold"><summary>Ошибки и пропуски · '+miss.length+'</summary><div class="review-list">'+miss.map(review).join("")+'</div></details>':'')+(other.length?'<details class="fold"><summary>'+(miss.length?"Остальные ответы":"Разбор ответов")+' · '+other.length+'</summary><div class="review-list">'+other.map(review).join("")+'</div></details>':'')+(miss.length?'<details class="fold"><summary>Другие действия</summary><div><button class="btn full" id="retry">Повторить весь набор</button></div></details>':'')+'</section>';
-document.getElementById("home").onclick=home;document.getElementById("resultAction").onclick=()=>miss.length?start("practice",miss,"all"):start(s.mode,s.qs,"all");const retry=document.getElementById("retry");if(retry)retry.onclick=()=>start(s.mode,s.qs,"all");session=null;goTop()
-}
+function hist(){const h=HIST[HV];if(!h){show("home");return}const ok=h.res.filter(x=>x).length,wr=h.ids.filter((id,k)=>!h.res[k]);
+ $("view").innerHTML=`<div class="center"><p class="eyebrow">${esc(h.title)} · ${fmtD(h.d)}</p><p class="score">${ok} / ${h.ids.length}</p><p class="mute" style="margin:0">${Math.round(ok/h.ids.length*100)}% correct</p></div>
+ ${wr.length?`<div class="actions"><button class="btn" data-redo="${wr.join(",")}">Practice the ${wr.length} wrong question${wr.length===1?"":"s"}</button></div>`:""}
+ ${weakList(h.ids,h.res)}
+ ${wr.length?`<p class="label">Wrong answers</p>${wr.map(id=>{const q=byId[id];return`<div class="rev"><p class="q">${esc(q.q)}</p><p class="small" style="margin:4px 0"><b>Correct: ${esc(q.o[q.a])}</b></p><p class="small mute" style="margin:4px 0">${esc(q.ee)}</p>${readLink(q)}</div>`}).join("")}`:""}`;
+ setHash("#plan")}
 
-function bankView(){goTop();clearTimer();app.innerHTML=pageHead("Банк вопросов")+'<article class="card bank-controls"><label class="field">Поиск<input id="search" type="search" placeholder="Leadership, контроль…"></label><label class="field">Источник<select id="bankScope">'+groupOptions()+'</select></label></article><details class="fold"><summary>О достоверности ответов</summary><div><p>59 ответов подтверждены оценкой 1/1. В РК1 и русском потоке часть вариантов восстановлена для тренировки. Неизвестные ответы не оцениваются. Вопросы из Exam guide имеют учебные, а не официальные ответы.</p></div></details><div id="list" class="banklist"></div>';document.getElementById("back").onclick=home;const sel=document.getElementById("bankScope");sel.value=scope==="mistakes"?"all":scope;const inp=document.getElementById("search");inp.value=query;const update=()=>{const list=B.filter(q=>inScope(q,sel.value)&&(q.q+" "+q.o.join(" ")).toLowerCase().includes(inp.value.toLowerCase().trim()));document.getElementById("list").innerHTML='<p class="small muted">'+list.length+' вопросов</p>'+list.map(q=>'<details><summary>'+e(q.q)+'</summary><p class="small muted">'+e(label(q.group))+'</p><p><b>'+e(answer(q))+'</b></p>'+(q.o.length>1?'<details class="fold"><summary>Варианты и источник</summary><div><p>'+e(q.o.join(" · "))+'</p><p>'+e(q.note)+'</p></div></details>':'<p class="small muted">'+e(q.note)+'</p>')+'</details>').join("")};sel.onchange=update;inp.oninput=update;update()}
-if(!B.length)app.innerHTML='<div class="card">Не удалось загрузить банк вопросов. Обновите страницу.</div>';else home();
-</script></body></html>
+/* reader: one topic per screen */
+function read(){
+ const l=K.find(x=>x.id===RL),k=RK,p=l.parts[k],last=k===l.parts.length-1,n=lecQs(l.id).length,li=K.indexOf(l),nl=K[li+1],key=l.id+"/"+k,tq=chkIds(key).length,isRead=!!TRD[key]||(RD[l.id]||0)>k,focus=FOCUS===key||weakTopics().some(w=>w.key===key),ru=KRU[li]&&KRU[li][k];
+ const after=!last?"next topic":n?"lecture quiz":nl?"next lecture":"plan";
+ const primary=focus&&tq?`<button class="btn" data-chk="${key}">Done reading · test me (${tq} question${tq===1?"":"s"})</button>`:focus?`<button class="btn" data-rdone="${key}">Done reading</button>`:`<button class="btn" data-rdone="${key}">✓ I've read it · ${after} →</button>`;
+ $("view").innerHTML=`${HINT?`<div class="tipbox nw"><span><i>Tap</i> or hover over a highlighted word to see it in Russian. Underlined terms translate as a whole phrase.</span><button data-act="hint" aria-label="Hide">✕</button></div>`:""}
+ <p class="eyebrow">${esc(l.id==="TR"?"Common traps":l.title+" · "+l.name)}</p>
+ <div class="meta" style="margin-top:2px"><span>Topic ${k+1} of ${l.parts.length}${isRead?` · <span class="done-tag nw">✓ read</span>`:""}</span></div>
+ <div class="prog"><i style="width:${(k+1)/l.parts.length*100}%"></i></div>
+ <h2>${esc(p.h)}</h2>${ru?ruTog():""}<div class="notes">${p.b}</div>
+ ${RU&&ru?`<div class="rubox nw"><p class="k">По-русски</p><b>${ru[0]}</b><div class="notes">${ru[1]}</div></div>`:""}
+ <div class="actions">${primary}${tq&&!focus?`<button class="btn ghost" data-chk="${key}">Check yourself: ${tq} question${tq===1?"":"s"}</button>`:""}${!last&&!focus?`<button class="btn quiet" data-act="rnext">Skip to the next topic</button>`:""}${k&&!focus?`<button class="btn quiet" data-act="rprev">← Previous topic</button>`:""}</div>
+ ${focus?"":`<details class="topics"><summary>All topics in this lecture</summary><ol>${l.parts.map((x,i)=>`<li class="${i===k?"cur":""}"><button data-topic="${i}">${esc(x.h)}${(TRD[l.id+"/"+i]||(RD[l.id]||0)>i)?" ✓":""}</button></li>`).join("")}</ol></details>`}`;
+ setHash(`#read/${l.id}/${k}`);
+}
+function openRead(lid,k){FOCUS=null;RL=lid;RK=k??Math.min(RD[lid]||0,K.find(x=>x.id===lid).parts.length-1);if(RD[lid]>=K.find(x=>x.id===lid).parts.length&&k===undefined)RK=0;R=null;E=null;show("read")}
+
+/* quiz runner and exam */
+function startRun(ids,title,key,after){R={title,key,after,deck:shuffle(ids.slice()),i:0,res:[],pick:[]};mkPerm(R.deck);E=null;show("quiz")}
+function startExam(ids,title,min,key){E={title,key,deck:shuffle(ids.slice()),ans:[],i:0,end:Date.now()+min*60000,done:false};R=null;mkPerm(E.deck);clearInterval(tick);tick=setInterval(tickFn,1000);show("quiz")}
+function quiz(){if(E)return examView();if(R)return runner();home()}
+const readLink=q=>{if(!q.ln)return"";const l=K.find(x=>x.id===q.ln[0]),p=l.parts[q.ln[1]];return`<a class="read nw" href="#read/${l.id}/${q.ln[1]}" data-note="${l.id}/${q.ln[1]}">Read about it: ${esc(p.h)} →</a>`};
+function weakList(ids,res){const by={};ids.forEach((id,k)=>{const t=byId[id].t;by[t]=by[t]||{n:0,w:0};by[t].n++;if(!res[k])by[t].w++});
+ const rows=Object.entries(by).sort((a,b)=>b[1].w-a[1].w||b[1].w/b[1].n-a[1].w/a[1].n);
+ return`<p class="label">Lectures by number of mistakes</p><div class="list weak">${rows.map(([t,v],k)=>`<div class="item"><span class="num">${k+1}</span><span class="tx"><b>${TOPIC[t]} · ${TNAME[t]}</b><span>${v.w} wrong of ${v.n}</span><div class="bars"><i style="width:${Math.round(v.w/v.n*100)}%"></i></div></span></div>`).join("")}</div>`}
+function runner(){
+ const v=$("view");
+ if(R.i>=R.deck.length){const ok=R.res.filter(x=>x).length,n=R.deck.length;if(!R.logged){R.logged=1;if(R.key==="MISS")addHist(R.title,R.deck,R.res);else addHist(R.title,R.deck,R.res);if(String(R.key).startsWith("top:"))CO.since++;if(R.key==="MIXED")CO.since=0;if(R.key==="ALL"&&ok===n)CO.final=1;ls.set("mg6-coach",CO)}
+  if(R.key&&(BEST[R.key]===undefined||ok>BEST[R.key])){BEST[R.key]=ok;save()}
+  const m=missIds().length;const nx=R.after?K.find(x=>x.id===R.after):null;
+  v.innerHTML=`<div class="center"><p class="eyebrow">${esc(R.title)}</p><p class="score">${ok} / ${n}</p><p class="mute" style="margin:0">${Math.round(ok/n*100)}% correct</p></div>
+  ${R.coach?`<p class="center mute">${ok===n?"All right. Well done.":`${n-ok} wrong. I'll take you back to what you missed.`}</p><div class="actions"><button class="btn" data-act="home">Continue →</button></div>${R.key==="ALL"||R.key==="DIAG"?weakList(R.deck,R.res):""}`:""}${R.coach?"":`<div class="actions">${nx?`<button class="btn" data-readl="${nx.id}">Next: ${esc(nx.id==="TR"?"Common traps":nx.title)} →</button>`:`<button class="btn" data-act="home">Back to the plan</button>`}
+  ${ok<n&&R.key!=="MISS"?`<button class="btn ghost" data-act="mstart">Fix the ${m} mistake${m===1?"":"s"}</button>`:""}<button class="btn quiet" data-act="again">Try again</button></div>
+  ${R.key==="ALL"?weakList(R.deck,R.res):""}`}`;return}
+ const id=R.deck[R.i],q=byId[id],a=R.res[R.i],pk=R.pick[R.i];
+ v.innerHTML=`<p class="eyebrow">${esc(R.title)}</p><div class="meta" style="margin-top:2px"><span>Question ${R.i+1} of ${R.deck.length}</span><span>${esc(src(q.s))}</span></div><div class="prog"><i style="width:${R.i/R.deck.length*100}%"></i></div>
+ ${ruTog()}<p class="q">${esc(q.q)}</p>${RU?`<p class="ru nw">${esc(q.rq)}</p>`:""}<div class="opts">${P(id).map((m,n)=>`<button class="opt ${a!==undefined?"fin":""} ${a!==undefined&&isRight(q,m)?"right":""} ${a!==undefined&&m===pk&&!isRight(q,m)?"pick":""} ${a===undefined&&R.sel===m?"sel":""}" data-o="${n}" ${a!==undefined?'aria-disabled="true"':""}><b class="nw">${LET[n]}</b><span>${esc(q.o[m])}${RU?`<small class="ru nw">${esc(q.ro[m]||"")}</small>`:""}</span></button>`).join("")}</div>
+ ${a!==undefined?`<div class="why ${a?"":"bad"}"><strong>${a?"Correct":"Not quite. The answer is "+(q.acc?q.acc.map(x=>L(id,x)).join(" or "):L(id,q.a))}</strong>${q.u?`<span class="unc nw">Reconstructed practice key${q.acc?", so both answers count":""}.</span>`:""}${esc(q.ee)}${RU&&q.e?`<span class="ru nw">${esc(q.e)}</span>`:""}${a?"":readLink(q)}</div>
+ <div class="actions"><button class="btn" data-act="next">${R.i+1<R.deck.length?"Next question →":"See the result"}</button></div>`:`<div class="actions"><button class="btn" data-act="check" ${R.sel===undefined?"disabled":""}>Check answer</button></div><p class="mute small center" style="margin-top:10px">Tap a highlighted word for Russian. Tap the letter or empty space to choose.</p>`}`;
+ if(a!==undefined){const b=v.querySelector("[data-act=next]");b.focus({preventScroll:true});if(R.justAns){R.justAns=0;v.querySelector(".why").scrollIntoView({behavior:"smooth",block:"nearest"})}}
+}
+function examView(){
+ if(E.done)return examResult();
+ const id=E.deck[E.i],q=byId[id],a=E.ans[E.i],left=Math.max(0,E.end-Date.now()),done=E.ans.filter(x=>x!==undefined).length;
+ $("view").innerHTML=`<p class="eyebrow">${esc(E.title)}</p><div class="meta" style="margin-top:2px"><span>Question ${E.i+1} of ${E.deck.length} · answered ${done}</span><span class="timer ${left<120000?"low":""}" id="tm">${fmt(left)}</span></div>
+ <details class="topics"><summary>Question map</summary><div class="qgrid">${E.deck.map((k,n)=>`<button class="qn nw ${E.ans[n]!==undefined?"done":""} ${n===E.i?"cur":""}" data-qn="${n}" aria-label="Question ${n+1}">${n+1}</button>`).join("")}</div></details>
+ ${ruTog()}<p class="q">${esc(q.q)}</p>${RU?`<p class="ru nw">${esc(q.rq)}</p>`:""}<p class="mute small" style="margin:-8px 0 14px">Tap a word to translate it. Tap the letter or empty space to choose.</p><div class="opts">${P(id).map((m,n)=>`<button class="opt ${a===m?"sel":""}" data-eo="${n}"><b class="nw">${LET[n]}</b><span>${esc(q.o[m])}${RU?`<small class="ru nw">${esc(q.ro[m])}</small>`:""}</span></button>`).join("")}</div>
+ <div class="actions">${E.i+1<E.deck.length?`<button class="btn" data-act="enext">Next question →</button>`:`<button class="btn" data-act="efinish">Finish and see the result</button>`}${E.i?`<button class="btn quiet" data-act="eprev">← Previous question</button>`:""}${E.i+1<E.deck.length&&done===E.deck.length?`<button class="btn ghost" data-act="efinish">Finish now</button>`:""}</div>`;
+}
+const fmt=ms=>Math.floor(ms/60000)+":"+String(Math.floor(ms/1000)%60).padStart(2,"0");
+function tickFn(){if(!E||E.done){clearInterval(tick);return}const left=E.end-Date.now();if(left<=0){finishExam();return}const el=$("tm");if(el){el.textContent=fmt(left);el.classList.toggle("low",left<120000)}}
+function finishExam(){if(!E||E.done)return;E.done=true;addHist(E.title,E.deck,E.deck.map((id,n)=>okAns(byId[id],E.ans[n])));modal("");clearInterval(tick);E.deck.forEach((id,n)=>record(id,okAns(byId[id],E.ans[n])));const ok=E.deck.filter((id,n)=>okAns(byId[id],E.ans[n])).length;if(E.key&&(BEST[E.key]===undefined||ok>BEST[E.key])){BEST[E.key]=ok;save()}if(view==="quiz")render()}
+function examResult(){const ok=E.deck.filter((id,n)=>okAns(byId[id],E.ans[n])).length,n=E.deck.length,res=E.deck.map((id,k)=>okAns(byId[id],E.ans[k]));
+ $("view").innerHTML=`<div class="center"><p class="eyebrow">${esc(E.title)}</p><p class="score">${ok} / ${n}</p><p class="mute" style="margin:0">${Math.round(ok/n*100)}% correct</p></div>
+ <div class="actions"><button class="btn" data-act="home">Back to the plan</button>${ok<n?`<button class="btn ghost" data-act="mstart">Fix the mistakes</button>`:""}</div>
+ ${weakList(E.deck,res)}
+ <details class="topics"><summary>Review every answer</summary>${E.deck.map((id,k)=>{const q=byId[id],a=E.ans[k],good=okAns(q,a);return`<div class="rev"><div class="meta"><span>${k+1}. ${esc(src(q.s))}</span><strong style="color:var(${good?"--ok":"--bad"})">${good?"Correct":"Wrong"}</strong></div><p class="q">${esc(q.q)}</p>${!good?`<p class="small" style="margin:4px 0">Your answer: ${a===undefined?"no answer":esc(q.o[a])}</p>`:""}<p class="small" style="margin:4px 0"><b>Correct: ${(q.acc||[q.a]).map(x=>esc(q.o[x])).join(" / ")}</b>${q.u?` <span class="unc nw">(reconstructed key)</span>`:""}</p><p class="small mute" style="margin:4px 0">${esc(q.ee)}</p>${good?"":readLink(q)}</div>`}).join("")}</details>`;
+}
+function modal(html){$("modal").innerHTML=html?`<div class="modal" data-act="unmodal"><div class="card" role="dialog" aria-modal="true">${html}</div></div>`:"";if(html){structure($("modal"));wrapWords($("modal"))}}
+
+/* ---------- word translation ---------- */
+const WRE=/[A-Za-z][A-Za-z'’-]*[A-Za-z]|[A-Za-z]/g;
+function lookup(w){let x=w.toLowerCase().replace(/’/g,"'").replace(/'s$/,"").replace(/^'+|'+$/g,"");const d=DICT[x];if(d&&!d[0].startsWith("("))return d;
+ if(x.includes("-")){const parts=x.split("-").map(p=>DICT[p]).filter(p=>p&&!p[0].startsWith("("));if(parts.length)return[parts.map(p=>p[0].split(/[,;]/)[0]).join(" + ")]}return null}
+const phk=s=>s.toLowerCase().replace(/’/g,"'").replace(/\s+/g," ");
+const PRE=new RegExp("(?<![A-Za-z])(?:"+Object.keys(PHR).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replace(/'/g,"['’]").replace(/ /g,"\\s+")).join("|")+")(?![A-Za-z])|"+WRE.source,"gi");
+function wrapWords(root){const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentNode.closest("script,style,.w,.nw,input,select,textarea")?NodeFilter.FILTER_REJECT:/[A-Za-z]/.test(n.data)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT});
+ const nodes=[];while(tw.nextNode())nodes.push(tw.currentNode);
+ nodes.forEach(n=>{const s=n.data;let last=0,out=[];s.replace(PRE,(m,i)=>{const ph=PHR[phk(m)];if(!ph&&!lookup(m))return m;if(i>last)out.push(document.createTextNode(s.slice(last,i)));const sp=document.createElement("span");sp.className=ph?"w ph":"w";sp.textContent=m;out.push(sp);last=i+m.length;return m});
+  if(!out.length)return;if(last<s.length)out.push(document.createTextNode(s.slice(last)));n.replaceWith(...out)})}
+const tip=$("tip");let tipOn=null;
+function showTip(el){const pv=el.classList.contains("ph")&&PHR[phk(el.textContent)],tr=pv?[pv]:lookup(el.textContent);if(!tr)return;
+ tip.innerHTML=`<small>${esc(el.textContent)}${tr[1]?" ← "+esc(tr[1]):""}</small><b>${esc(tr[0])}</b>`;
+ if(tipOn)tipOn.classList.remove("on");tipOn=el;el.classList.add("on");
+ const b=el.getBoundingClientRect();tip.style.left="0px";tip.style.top="0px";tip.classList.add("show");const t=tip.getBoundingClientRect();
+ let x=Math.min(Math.max(8,b.left+b.width/2-t.width/2),innerWidth-t.width-8),y=b.top-t.height-8;if(y<70)y=b.bottom+8;tip.style.left=x+"px";tip.style.top=y+"px"}
+function hideTip(){tip.classList.remove("show");if(tipOn){tipOn.classList.remove("on");tipOn=null}}
+document.addEventListener("pointerover",e=>{if(e.pointerType!=="mouse")return;const w=e.target.closest(".w");if(w)showTip(w);else if(tipOn)hideTip()});
+addEventListener("scroll",()=>{if(tipOn)hideTip()},{passive:true});
+let lp=null,lpFired=false;
+document.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse")return;const w=e.target.closest(".w");lpFired=false;clearTimeout(lp);if(!w)return;
+ if(!w.closest("button")||w.closest(".opt")){return}lp=setTimeout(()=>{lpFired=true;showTip(w)},380)});
+document.addEventListener("pointerup",()=>clearTimeout(lp));document.addEventListener("pointercancel",()=>clearTimeout(lp));
+document.addEventListener("contextmenu",e=>{if(e.target.closest(".w"))e.preventDefault()});
+document.addEventListener("click",e=>{if(lpFired){e.preventDefault();e.stopImmediatePropagation();lpFired=false;return}
+ const w=e.target.closest(".w");if(w&&(!w.closest("button,a")||w.closest(".opt"))){e.preventDefault();e.stopImmediatePropagation();if(tipOn===w)hideTip();else showTip(w);return}
+ if(tipOn&&!w)hideTip()},true);
+
+
+
+
+let FC=0,FShown=false,FCDeck=CARDS,FCSeen=ls.get("mg6-cards",{}),FQuery="";
+function cards(){const list=CARDS.filter(q=>!FQuery||(q.q+" "+q.en+" "+q.ea+" "+q.group).toLowerCase().includes(FQuery.toLowerCase()));$("view").innerHTML=`<h1>Study cards</h1><p class="mute">38 items without a reliable multiple-choice key. ${Object.keys(FCSeen).length} reviewed.</p><input id="fsearch" class="nw" type="search" placeholder="Search cards" value="${esc(FQuery)}" style="width:100%;font:inherit;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink)"><div class="actions"><button class="btn" data-act="fcstart">Review ${list.length} cards</button></div><details class="topics"><summary>All matching cards</summary><div class="list">${list.map(q=>`<button class="item" data-fcard="${q.id}"><span class="num">${FCSeen[q.id]?"✓":"?"}</span><span class="tx"><b>${esc(q.en)}</b><span>${esc(q.group)}</span></span><span class="go">›</span></button>`).join("")}</div></details>`;const input=$("fsearch");input.oninput=()=>{FQuery=input.value;cards();const el=$("fsearch");el.focus();el.setSelectionRange?.(FQuery.length,FQuery.length)}}
+function cardRead(){const q=FCDeck[FC];if(!q){show("cards");return}$("view").innerHTML=`<p class="eyebrow">${esc(q.group)} · Study card</p><div class="meta"><span>${FC+1} of ${FCDeck.length}</span></div><div class="prog"><i style="width:${(FC+1)/FCDeck.length*100}%"></i></div><p class="q">${esc(q.en)}</p>${q.en!==q.q?`<p class="ru nw">${esc(q.q)}</p>`:""}${FShown?`<div class="why"><strong>Study answer · not graded</strong>${esc(q.ea)}<p class="mute small">${esc(q.note)}</p></div><div class="actions"><button class="btn" data-act="fcnext">${FC+1<FCDeck.length?"Next card →":"Finish"}</button></div>`:`<div class="actions"><button class="btn" data-act="fcreveal">Reveal answer</button></div>`}`;}
+
+/* events */
+document.addEventListener("click",e=>{
+ const nl=e.target.closest("[data-note]");if(nl){e.preventDefault();const [l,k]=nl.dataset.note.split("/"),lc=K.find(x=>x.id===l),p=lc.parts[+k];modal(`<p class="eyebrow">${esc(lc.title)} · from the notes</p><h2 style="margin-top:4px">${esc(p.h)}</h2><div class="notes">${p.b}</div><div class="actions"><button class="btn" data-act="unmodal">Back to the question</button></div>`);return}
+ if(e.target.classList.contains("modal")){modal("");return}
+ const t=e.target.closest("button");if(!t)return;const d=t.dataset;
+ if(d.fcard){FCDeck=[CARDS.find(q=>q.id===d.fcard)];FC=0;FShown=false;show("cardRead");return}
+ if(d.lec){openRead(d.lec);return}
+ if(d.focus){const [l,k]=d.focus.split("/");openRead(l,+k);FOCUS=d.focus;render();return}
+ if(d.chk){markRead(d.chk);const {l,p}=partOf(d.chk);startRun(chkIds(d.chk),"Check: "+p.h,"top:"+d.chk);R.coach=1;saveRun();return}
+ if(d.rdone){markRead(d.rdone);const {l,i}=partOf(d.rdone);if(FOCUS===d.rdone||weakTopics().some(w=>w.key===d.rdone)){FOCUS=null;show("home");return}if(i<l.parts.length-1){RK=i+1;show("read");return}const n=lecQs(l.id).length,nl=K[K.indexOf(l)+1];if(n){startRun(lecQs(l.id),l.title+" quiz",quizKey(l),nl?.id);return}if(nl){openRead(nl.id);return}show("home");return}
+ if(d.wexp){WEXP=WEXP===d.wexp?null:d.wexp;render();return}
+ if(d.readat){const [l,k]=d.readat.split("/");openRead(l,+k);return}
+ if(d.redo){startRun(d.redo.split(","),"Practice weak questions",null);return}
+ if(d.hist!==undefined){HV=+d.hist;show("hist");return}
+ if(d.readl){openRead(d.readl,(RD[d.readl]||0)>=K.find(x=>x.id===d.readl).parts.length?0:undefined);return}
+ if(d.quizl){const l=K.find(x=>x.id===d.quizl),i=K.indexOf(l);startRun(lecQs(l.id),l.title+" quiz",quizKey(l),K[i+1]?.id);return}
+ if(d.topic!==undefined){RK=+d.topic;show("read");return}
+ if(d.test){const t=TESTS.find(x=>x.key===d.test);startRun(t.ids,t.name,t.key);return}
+ if(d.o!==undefined&&R&&R.res[R.i]===undefined){R.sel=P(R.deck[R.i])[+d.o];render();return}
+ if(d.eo!==undefined&&E&&!E.done){E.ans[E.i]=P(E.deck[E.i])[+d.eo];render();return}
+ if(d.qn!==undefined&&E&&!E.done){E.i=+d.qn;render();return}
+ ({cards(){FQuery="";show("cards")},fcstart(){FCDeck=CARDS.filter(q=>!FQuery||(q.q+" "+q.en+" "+q.ea+" "+q.group).toLowerCase().includes(FQuery.toLowerCase()));if(!FCDeck.length)return;FC=0;FShown=false;show("cardRead")},fcreveal(){FShown=true;FCSeen[FCDeck[FC].id]=true;ls.set("mg6-cards",FCSeen);render()},fcnext(){FC++;FShown=false;show(FC>=FCDeck.length?"cards":"cardRead")},resume(){if(!RUN)return;PERM=RUN.PERM||{};if(RUN.E){E=RUN.E;E.ans=E.ans.map(x=>x===null?undefined:x);R=null;clearInterval(tick);tick=setInterval(tickFn,1000);if(Date.now()>=E.end){view="quiz";finishExam();render();return}}else{R=RUN.R;R.res=R.res.map(x=>x===null?undefined:x);R.pick=R.pick.map(x=>x===null?undefined:x);E=null}show("quiz")},
+  check(){if(!R||R.sel===undefined||R.res[R.i]!==undefined)return;const id=R.deck[R.i],n=R.sel,ok=okAns(byId[id],n);R.res[R.i]=ok;R.pick[R.i]=n;R.sel=undefined;R.justAns=1;record(id,ok);render()},
+  theme(){TH=THEMES[(THEMES.findIndex(t=>t[0]===TH)+1)%3][0];ls.set("mg6-theme",TH);applyTheme()},
+  home(){saveRun();R=null;E=null;clearInterval(tick);show("home")},
+  forcehome(){modal("");R=null;E=null;clearInterval(tick);show("home")},
+  unmodal(){modal("")},
+  ru(){RU=RU?0:1;ls.set("mg6-ru",RU);render()},
+  more(){show("more")},stats(){show("stats")},
+  cdiag(){const c=coachStep();startRun(c.ids,c.first?"Diagnostic":"Diagnostic, the rest",c.first?"ALL":"DIAG");R.coach=1;saveRun()},
+  cmixed(){const c=coachStep();startRun(c.ids,"Quick review","MIXED");R.coach=1;saveRun()},
+  cfinal(){startRun(Q.map(q=>q.id),"Final check","ALL");R.coach=1;saveRun()},
+  hint(){HINT=0;ls.set("mg6-hint",0);render()},
+  weekly(){WK=!WK;render()},
+  rnext(){RK++;show("read")},rprev(){RK--;show("read")},
+  all(){startRun(Q.map(q=>q.id),"All questions","ALL")},
+  mix(){startExam(shuffle(Q.filter(q=>q.verified).map(q=>q.id)).slice(0,30),"Exam simulation",60,null)},
+  next(){R.i++;R.sel=undefined;render();scrollTo({top:0,behavior:"smooth"})},
+  again(){R.i=0;R.res=[];R.pick=[];R.logged=0;R.sel=undefined;R.deck=R.key==="MISS"?shuffle(missIds()):shuffle(R.deck);mkPerm(R.deck);render();scrollTo(0,0)},
+  mstart(){const ids=missIds();if(!ids.length){show("home");return}startRun(ids,"Fix your mistakes","MISS")},
+  eprev(){E.i--;render()},
+  enext(){E.i++;render();scrollTo({top:0,behavior:"smooth"})},
+  efinish(){const left=E.deck.length-E.ans.filter(x=>x!==undefined).length;modal(`<h3>Finish the exam?</h3><p class="mute">${left?"Unanswered: "+left+".":"All questions are answered."}</p><div class="actions"><button class="btn" data-act="esubmit">Finish</button><button class="btn quiet" data-act="unmodal">Go back</button></div>`)},
+  esubmit(){finishExam();scrollTo(0,0)}
+ })[d.act]?.();
+});
+document.addEventListener("change",e=>{if(e.target.id==="exd"&&e.target.value){EXD=e.target.value;ls.set("mg6-exam",EXD)}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){hideTip();modal("");return}if(e.target.tagName==="INPUT"||e.metaKey||e.ctrlKey||e.altKey)return;const key=e.key.toLowerCase();let n=LET.indexOf(key);if(n<0&&/^[1-5]$/.test(key))n=+key-1;
+ if(n>=0&&key.length===1){const b=document.querySelector(`[data-o="${n}"]:not(.fin),[data-eo="${n}"]`);if(b){b.click();return}}
+ if(key==="arrowright"&&view==="read"){const b=document.querySelector(".actions .btn");if(b)b.click()}
+ if(key==="enter"&&document.activeElement.tagName!=="BUTTON"){const b=document.querySelector("[data-act=check]:not(:disabled),[data-act=next],[data-act=enext]");if(b){e.preventDefault();b.click()}}});
+const fromHash=()=>{const h=location.hash.slice(1).split("/");
+ if((h[0]==="read"||h[0]==="notes")&&K.some(l=>l.id===h[1])){RL=h[1];RK=Math.max(0,Math.min(+(h[2]||0),K.find(l=>l.id===h[1]).parts.length-1));view="read"}
+ else if(h[0]==="more")view="more";else if(h[0]==="stats")view="stats";else if(view==="read"||view==="home"||!R&&!E)view="home";render()};
+addEventListener("hashchange",()=>{if(location.hash.startsWith("#read"))fromHash()});fromHash();
+}
+</script>
+</body>
+</html>
